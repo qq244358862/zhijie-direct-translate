@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Direct Translate · Traduisez vos pages, PDF et messages</title>
+  <meta name="description" content="Lisez une page ou un PDF avec sa traduction. Sélectionnez un mot pour en voir le sens ou appuyez trois fois sur Espace pour traduire votre réponse sur place.">
+  <meta name="theme-color" content="#155847">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>
+    .language,.preview-tabs,.pair,.preview-footer,#show-languages,.picker{display:none!important}
+    .languages{display:block}
+    .static-languages{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 0;font-size:14px}
+    .static-languages a:hover,.static-languages [aria-current]{text-decoration:underline;text-underline-offset:4px}
+  </style></noscript>
+  <script defer="" src="./config.js"></script>
+  <script defer="" src="./messages.js"></script>
+  <script defer="" src="./site.js"></script>
+<link rel="alternate" hreflang="zh-CN" href="https://qq244358862.github.io/zhijie-direct-translate/zh-CN.html"><link rel="alternate" hreflang="zh-TW" href="https://qq244358862.github.io/zhijie-direct-translate/zh-TW.html"><link rel="alternate" hreflang="en" href="https://qq244358862.github.io/zhijie-direct-translate/en.html"><link rel="alternate" hreflang="ja" href="https://qq244358862.github.io/zhijie-direct-translate/ja.html"><link rel="alternate" hreflang="ko" href="https://qq244358862.github.io/zhijie-direct-translate/ko.html"><link rel="alternate" hreflang="fr" href="https://qq244358862.github.io/zhijie-direct-translate/fr.html"><link rel="alternate" hreflang="de" href="https://qq244358862.github.io/zhijie-direct-translate/de.html"><link rel="alternate" hreflang="es" href="https://qq244358862.github.io/zhijie-direct-translate/es.html"><link rel="alternate" hreflang="x-default" href="https://qq244358862.github.io/zhijie-direct-translate/"><link rel="canonical" href="https://qq244358862.github.io/zhijie-direct-translate/fr.html"></head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Aller au contenu</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><img src="./favicon.svg" alt="" width="36" height="36"><strong data-t="brand">Direct Translate</strong></a>
+      <nav data-ta="nav" aria-label="Navigation principale">
+        <a href="#features" data-t="navFeatures">Fonctions</a>
+        <a href="#languages" data-t="navLang">Langues</a>
+        <a href="#start" data-t="navStart">Premiers pas</a>
+        <a href="#feedback" data-t="navFeedback">Contact</a>
+      </nav>
+      <label class="language"><span class="sr-only" data-t="language">Langue du site</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+        <select id="language"><option value="auto" data-t="auto">Langue du navigateur</option><option value="zh_CN" lang="zh-CN">简体中文</option><option value="zh_TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="fr" selected="" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option></select>
+        <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+      </label>
+    </div>
+    <noscript><div class="shell static-languages" data-ta="language" aria-label="Langue du site"><a lang="zh-CN" href="./zh-CN.html">简体中文</a><a lang="zh-TW" href="./zh-TW.html">繁體中文</a><a lang="en" href="./en.html">English</a><a lang="ja" href="./ja.html">日本語</a><a lang="ko" href="./ko.html">한국어</a><a lang="fr" href="./fr.html" aria-current="page">Français</a><a lang="de" href="./de.html">Deutsch</a><a lang="es" href="./es.html">Español</a></div></noscript>
+  </header>
+  <main id="main">
+    <section class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">Extension pour Chrome et Edge</span></p>
+        <h1 data-t="headline">Lisez dans votre langue,
+sans changer de page.</h1>
+        <p class="lead" data-t="lead">Lisez une page ou un PDF avec sa traduction. Sélectionnez un mot pour en voir le sens ou appuyez trois fois sur Espace pour traduire votre réponse sur place.</p>
+        <div class="hero-actions">
+          <a id="download-link" class="button primary" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Voir sur le Chrome Web Store</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+          <a class="guide" href="#start"><span data-t="start">Mode d’emploi</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="download-pending" class="small" data-t="downloadPending" hidden="">Le lien vers la boutique est indisponible.</p>
+        <p class="availability" data-t="availability">Sans inscription · Navigateur version 138 ou ultérieure</p>
+      </div>
+      <div class="preview" role="region" data-ta="previewLabel" id="demo" aria-label="Démo interactive">
+        <div class="preview-top">
+          <div class="preview-tabs" role="tablist" data-ta="previewLabel" aria-label="Démo interactive">
+            <button id="tab-web" role="tab" aria-controls="demo-web" aria-selected="true" data-demo="web"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9h18M7 6.5h.1"></path></svg><span data-t="web">Web</span></button>
+            <button id="tab-pdf" role="tab" aria-controls="demo-pdf" aria-selected="false" tabindex="-1" data-demo="pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"></path></svg>PDF</button>
+            <button id="tab-input" role="tab" aria-controls="demo-input" aria-selected="false" tabindex="-1" data-demo="input"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 5-1L21 7l-4-4L5 15zM14 6l4 4"></path></svg><span data-t="input">Saisie</span></button>
+          </div>
+          <span class="preview-version"><span data-t="previewNote">Aperçu</span> · <b data-version="">v0.13.1</b></span>
+        </div>
+        <div class="pair">
+          <label><span class="sr-only" data-t="source">Langue source</span><select id="from"><option value="zh">chinois simplifié</option><option value="zh-Hant">chinois traditionnel</option><option value="en">anglais</option><option value="ja" selected="">japonais</option><option value="ko">coréen</option><option value="fr">français</option><option value="de">allemand</option><option value="es">espagnol</option><option value="pt">portugais</option><option value="it">italien</option><option value="ru">russe</option><option value="ar">arabe</option><option value="th">thaï</option><option value="vi">vietnamien</option><option value="id">indonésien</option><option value="hi">hindi</option><option value="tr">turc</option><option value="nl">néerlandais</option><option value="pl">polonais</option><option value="uk">ukrainien</option><option value="sv">suédois</option><option value="da">danois</option><option value="no">norvégien</option><option value="fi">finnois</option><option value="el">grec</option><option value="he">hébreu</option><option value="cs">tchèque</option><option value="hu">hongrois</option><option value="ro">roumain</option><option value="bg">bulgare</option><option value="hr">croate</option><option value="sk">slovaque</option><option value="sl">slovène</option><option value="lt">lituanien</option><option value="bn">bengali</option><option value="mr">marathi</option><option value="ta">tamoul</option><option value="te">télougou</option><option value="kn">kannada</option></select></label>
+          <button id="swap" data-ta="swap" aria-label="Inverser les langues"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"></path></svg></button>
+          <label><span class="sr-only" data-t="target">Langue cible</span><select id="to"><option value="zh">chinois simplifié</option><option value="zh-Hant">chinois traditionnel</option><option value="en">anglais</option><option value="ja">japonais</option><option value="ko">coréen</option><option value="fr" selected="">français</option><option value="de">allemand</option><option value="es">espagnol</option><option value="pt">portugais</option><option value="it">italien</option><option value="ru">russe</option><option value="ar">arabe</option><option value="th">thaï</option><option value="vi">vietnamien</option><option value="id">indonésien</option><option value="hi">hindi</option><option value="tr">turc</option><option value="nl">néerlandais</option><option value="pl">polonais</option><option value="uk">ukrainien</option><option value="sv">suédois</option><option value="da">danois</option><option value="no">norvégien</option><option value="fi">finnois</option><option value="el">grec</option><option value="he">hébreu</option><option value="cs">tchèque</option><option value="hu">hongrois</option><option value="ro">roumain</option><option value="bg">bulgare</option><option value="hr">croate</option><option value="sk">slovaque</option><option value="sl">slovène</option><option value="lt">lituanien</option><option value="bn">bengali</option><option value="mr">marathi</option><option value="ta">tamoul</option><option value="te">télougou</option><option value="kn">kannada</option></select></label>
+        </div>
+        <div class="sample" id="demo-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="landscape" aria-hidden="true"></div>
+          <div class="passage">
+            <div class="source" data-example="from" dir="auto" lang="ja"><h2 data-part="title">京都の春</h2><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="translated" data-example="to" dir="auto" lang="fr"><h2 data-part="title">Le printemps à Kyoto</h2><p data-part="line">Au crépuscule, nous avons longé la rivière.</p></div>
+          </div>
+        </div>
+        <div class="sample" id="demo-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden="">
+          <div class="spread">
+            <div class="sheet" data-example="from" dir="auto" lang="ja"><small>01 / 12</small><h2 data-part="title">京都の春</h2><div class="landscape"></div><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="sheet" data-example="to" dir="auto" lang="fr"><small>01 / 12</small><h2 data-part="title">Le printemps à Kyoto</h2><p data-part="line">Au crépuscule, nous avons longé la rivière.</p><div class="print-lines" aria-hidden="true"></div></div>
+          </div>
+          <p class="demo-note" data-t="demoPdf">Original et traduction côte à côte</p>
+        </div>
+        <div class="sample" id="demo-input" role="tabpanel" aria-labelledby="tab-input" hidden="">
+          <p class="overline" data-t="demoInputTitle">Écrire un message</p>
+          <p id="demo-input-value" dir="auto" data-example="from" data-part="reply" lang="ja">明日の朝、駅で会いましょう。</p>
+          <button id="demo-trigger" aria-pressed="false"><span aria-hidden="true"><kbd>Space</kbd><kbd>Space</kbd><kbd>Space</kbd></span><b data-t="demoTry">Essayer le triple appui</b></button>
+          <p class="demo-note" data-t="demoInputNote">Seul le texte change. Rien n’est envoyé.</p>
+        </div>
+        <div class="preview-footer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"></path></svg><span data-t="previewFooter">Changez de langue. Ces exemples fonctionnent hors ligne.</span></div>
+      </div>
+    </section>
+    <section class="shell languages" id="languages" aria-labelledby="languages-title">
+      <div class="intro">
+        <p class="overline"><span data-t="previewNote">Aperçu</span> · <span data-version="">v0.13.1</span></p>
+        <h2 id="languages-title" data-t="languageTitle">Choisissez parmi 39 langues.</h2>
+        <p data-t="languageBody">Sélectionnez une langue pour l’essayer ci-dessus. La nouvelle version détecte la langue source ou vous laisse inverser les langues. Les combinaisons dépendent des modules du navigateur ou de votre API.</p>
+        <p class="release" data-t="previewRelease">Ces nouveautés en aperçu ne sont peut-être pas encore disponibles dans la boutique.</p>
+      </div>
+      <div class="picker">
+        <div id="language-list"><button type="button" data-code="zh" aria-pressed="false">chinois simplifié</button><button type="button" data-code="zh-Hant" aria-pressed="false">chinois traditionnel</button><button type="button" data-code="en" aria-pressed="false">anglais</button><button type="button" data-code="ja" aria-pressed="false">japonais</button><button type="button" data-code="ko" aria-pressed="false">coréen</button><button type="button" data-code="fr" aria-pressed="true">français</button><button type="button" data-code="de" aria-pressed="false">allemand</button><button type="button" data-code="es" aria-pressed="false">espagnol</button><button type="button" data-code="pt" hidden="" aria-pressed="false">portugais</button><button type="button" data-code="it" hidden="" aria-pressed="false">italien</button><button type="button" data-code="ru" hidden="" aria-pressed="false">russe</button><button type="button" data-code="ar" hidden="" aria-pressed="false">arabe</button><button type="button" data-code="th" hidden="" aria-pressed="false">thaï</button><button type="button" data-code="vi" hidden="" aria-pressed="false">vietnamien</button><button type="button" data-code="id" hidden="" aria-pressed="false">indonésien</button><button type="button" data-code="hi" hidden="" aria-pressed="false">hindi</button><button type="button" data-code="tr" hidden="" aria-pressed="false">turc</button><button type="button" data-code="nl" hidden="" aria-pressed="false">néerlandais</button><button type="button" data-code="pl" hidden="" aria-pressed="false">polonais</button><button type="button" data-code="uk" hidden="" aria-pressed="false">ukrainien</button><button type="button" data-code="sv" hidden="" aria-pressed="false">suédois</button><button type="button" data-code="da" hidden="" aria-pressed="false">danois</button><button type="button" data-code="no" hidden="" aria-pressed="false">norvégien</button><button type="button" data-code="fi" hidden="" aria-pressed="false">finnois</button><button type="button" data-code="el" hidden="" aria-pressed="false">grec</button><button type="button" data-code="he" hidden="" aria-pressed="false">hébreu</button><button type="button" data-code="cs" hidden="" aria-pressed="false">tchèque</button><button type="button" data-code="hu" hidden="" aria-pressed="false">hongrois</button><button type="button" data-code="ro" hidden="" aria-pressed="false">roumain</button><button type="button" data-code="bg" hidden="" aria-pressed="false">bulgare</button><button type="button" data-code="hr" hidden="" aria-pressed="false">croate</button><button type="button" data-code="sk" hidden="" aria-pressed="false">slovaque</button><button type="button" data-code="sl" hidden="" aria-pressed="false">slovène</button><button type="button" data-code="lt" hidden="" aria-pressed="false">lituanien</button><button type="button" data-code="bn" hidden="" aria-pressed="false">bengali</button><button type="button" data-code="mr" hidden="" aria-pressed="false">marathi</button><button type="button" data-code="ta" hidden="" aria-pressed="false">tamoul</button><button type="button" data-code="te" hidden="" aria-pressed="false">télougou</button><button type="button" data-code="kn" hidden="" aria-pressed="false">kannada</button></div>
+        <button id="show-languages" aria-controls="language-list" aria-expanded="false"><span data-t="allLanguages">Voir les 39 langues</span> <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section class="shell features" id="features" aria-labelledby="features-title">
+      <p class="overline" data-t="navFeatures">Fonctions</p>
+      <h2 id="features-title" data-t="featureTitle">Traduisez là où vous travaillez.</h2>
+      <div class="feature-grid">
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><h3 data-t="webTitle">Lisez et recherchez dans la traduction</h3><p data-t="webBody">Passez du texte bilingue à la traduction seule ou à l’original. Recherchez un passage dans les traductions de la page et accédez-y en un clic.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 17l4-4 2 2 2-2"></path><circle cx="9" cy="9" r="1"></circle></svg><h3 data-t="pdfTitle">Lisez vos PDF et images</h3><p data-t="pdfBody">Gardez le PDF original sous les yeux et lisez la traduction par paragraphe. Faites un clic droit sur une image pour la traduire. La reconnaissance de texte prend en charge l’anglais et l’allemand imprimés.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 15h8"></path></svg><h3 data-t="inputTitle">Traduisez votre réponse sur place</h3><p data-t="inputBody">Activez le raccourci, puis appuyez trois fois sur Espace pour traduire sans envoyer. Vous pouvez écrire et lire dans des langues différentes.</p></article>
+        <article id="selection"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6v12M8 6h6M8 18h6M7 9H3v6h4M15 9h6v6h-6"></path></svg><h3 data-t="selectionTitle">Sélectionnez un mot à consulter</h3><p data-t="selectionBody">Activez la traduction de sélections de 4 000 caractères maximum. Consultez les mots anglais en ligne et écoutez leur prononciation sur l’appareil. Votre API peut fournir des exemples et explications.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M19 4v16M17 15l2 3 2-3"></path></svg><h3 data-t="menuTitle">Priorité aux menus</h3><p data-t="menuBody">Ouvrez un volet ou faites défiler un menu pendant la traduction. La nouvelle version traite d’abord les éléments visibles et vérifie à nouveau après l’animation.</p></article>
+        <article id="reading-options"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M7 10V8a5 5 0 1 1 10 0v2M12 14v3"></path></svg><h3 data-t="localTitle">Traduction locale ou API de votre choix</h3><p data-t="localBody">Si le navigateur le permet, traduisez sur votre appareil après le téléchargement éventuel d’un module. Vous pouvez aussi confirmer les données à envoyer et utiliser une API compatible OpenAI, éventuellement payante.</p></article>
+      </div>
+    </section>
+    <section class="start" id="start"><div class="shell">
+      <div><p class="overline" data-t="navStart">Premiers pas</p><h2 data-t="startTitle">Commencez par un article.</h2><a class="button secondary" id="install-link" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Voir sur le Chrome Web Store</span><span aria-hidden="true">↗</span></a></div>
+      <ol class="steps">
+        <li><h3 data-t="step1Title">Installez et épinglez</h3><p data-t="step1Body">Installez Direct Translate depuis le Chrome Web Store et épinglez l’icône dans le menu des extensions. Vérifiez la version sur la fiche de la boutique.</p></li>
+        <li><h3 data-t="step2Title">Choisissez la langue de lecture</h3><p data-t="step2Body">Sur une page web, cliquez sur l’icône, choisissez la langue cible et lancez la traduction de la page. Actualisez les onglets après une mise à jour.</p></li>
+        <li><h3 data-t="step3Title">Changez d’affichage</h3><p data-t="step3Body">Revenez à l’original pour suspendre les nouvelles traductions. L’arrêt de la traduction conserve le texte déjà traduit.</p></li>
+      </ol>
+    </div></section>
+    <section class="shell faq data-faq" id="faq">
+      <div><h2 data-t="faqTitle">Questions fréquentes</h2><p class="small" data-t="faqAccuracy">Traduction et reconnaissance de texte peuvent comporter des erreurs. Vérifiez les informations importantes dans l’original.</p></div>
+      <div>
+        <details><summary data-t="faqLang">Comment changer la langue du site, de l’extension ou de la traduction ?</summary><p data-t="faqLangBody">Le menu en haut à droite propose 8 langues ou celle du navigateur. Dans l’extension, More tools → Settings → Interface language permet de choisir l’anglais, le chinois simplifié ou traditionnel. Pages, PDF et sélections partagent le même sens de traduction. La saisie se règle séparément.</p></details>
+        <details><summary data-t="faqMenu">Pourquoi certains menus ne sont-ils pas traduits ?</summary><p data-t="faqMenuBody">Lancez la traduction de la page. Avec une ancienne configuration API, vérifiez que vous avez accepté l’envoi du texte qui apparaît ensuite. La limite est de 800 éléments ou 400 000 caractères par page. Les menus du navigateur, canevas et contenus intégrés restreints sont exclus.</p></details>
+        <details><summary data-t="faqData">Quelles données restent sur mon appareil ?</summary><p data-t="faqDataBody">Les PDF, la progression, le cache de traduction et les paramètres API sont chiffrés localement par défaut. Choisissez la lecture temporaire avant d’ouvrir ou d’importer un PDF pour ne pas l’enregistrer. Les exports contiennent l’original entier et ne sont pas chiffrés.</p></details>
+        <details><summary data-t="faqApi">Quelles données sont envoyées à l’API ?</summary><p data-t="faqApiBody">Après accord, le texte, y compris les nouveaux menus et messages, est envoyé directement au prestataire. Les PDF peuvent inclure du contexte ; pour les images, seul le texte reconnu est transmis. La traduction automatique est désactivée par défaut. Même en mode local, la recherche de mots anglais utilise Free Dictionary API.</p></details>
+      </div>
+    </section>
+    <section class="shell feedback" id="feedback">
+      <h2 data-t="feedbackTitle">Une question, une idée ?</h2>
+      <div class="actions">
+        <a id="bug-link" class="button primary" data-t="bugAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer">Signaler un problème</a>
+        <a id="idea-link" class="button secondary" data-t="ideaAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=feature-request.yml" target="_blank" rel="noopener noreferrer">Proposer une fonction</a>
+        <span id="email-card"><a id="email-link" class="button secondary" data-t="emailAction" href="mailto:hello@tianmengdesign.com?subject=%5BDirect%20Translate%5D%20Signalement&amp;body=Version%20install%C3%A9e%20%3A%0D%0A%0D%0ANavigateur%20et%20syst%C3%A8me%20%3A%0D%0A%0D%0A%C3%89tapes%20%C3%A0%20reproduire%20%3A%0D%0A%0D%0AR%C3%A9sultat%20attendu%20%3A%0D%0A%0D%0AR%C3%A9sultat%20obtenu%20%3A%0D%0A%0D%0AN%E2%80%99envoyez%20ni%20cl%C3%A9%2C%20ni%20mot%20de%20passe%2C%20ni%20document%20priv%C3%A9.">Nous écrire</a></span>
+        <span id="form-card" hidden=""><a id="form-link" class="button secondary" data-t="formAction">Ouvrir le formulaire</a></span>
+        <span id="discussion-card" hidden=""><a id="discussion-link" class="button secondary" data-t="discussionAction">Participer</a></span>
+      </div>
+      <p class="small" data-t="feedbackNote">Écrivez dans votre langue. Les signalements GitHub sont publics et nécessitent un compte, contrairement à l’e-mail. N’incluez ni clé, ni mot de passe, ni document privé.</p><a class="guide" id="existing-issues" data-t="existingIssues" href="https://github.com/qq244358862/zhijie-direct-translate/issues" target="_blank" rel="noopener noreferrer">Voir les signalements</a>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#main"><img src="./favicon.svg" alt="" width="26" height="26"><strong data-t="brand">Direct Translate</strong></a><a id="project-link" data-t="project" href="https://github.com/qq244358862/zhijie-direct-translate" target="_blank" rel="noopener noreferrer">Projet</a><a id="privacy-link" href="./privacy.html#fr" data-t="privacyPolicy">Politique de confidentialité</a><a href="#feedback" data-t="navFeedback">Contact</a></footer>
+  <div id="site-status" class="sr-only" role="status" aria-live="polite"></div>
+
+
+</body></html>

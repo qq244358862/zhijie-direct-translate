@@ -1,75 +1,146 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>直接翻译 · Direct Translate</title>
-  <meta name="description" content="网页与 PDF 双语阅读、划词翻译、音标与点击朗读、三次空格输入翻译。独立开关持续启用，阅读成果本机保存。">
-  <meta name="theme-color" content="#236951">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
-</head>
-<body>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>直接翻译 · 网页和 PDF 双语阅读，原地翻译输入内容</title>
+  <meta name="description" content="在网页和 PDF 里对照原文与译文。选中生词查释义，写好回复后连按三次空格，就能在输入框里翻译。">
+  <meta name="theme-color" content="#155847">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>
+    .language,.preview-tabs,.pair,.preview-footer,#show-languages,.picker{display:none!important}
+    .languages{display:block}
+    .static-languages{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 0;font-size:14px}
+    .static-languages a:hover,.static-languages [aria-current]{text-decoration:underline;text-underline-offset:4px}
+  </style></noscript>
+  <script defer="" src="./config.js"></script>
+  <script defer="" src="./messages.js"></script>
+  <script defer="" src="./site.js"></script>
+<link rel="alternate" hreflang="zh-CN" href="https://qq244358862.github.io/zhijie-direct-translate/zh-CN.html"><link rel="alternate" hreflang="zh-TW" href="https://qq244358862.github.io/zhijie-direct-translate/zh-TW.html"><link rel="alternate" hreflang="en" href="https://qq244358862.github.io/zhijie-direct-translate/en.html"><link rel="alternate" hreflang="ja" href="https://qq244358862.github.io/zhijie-direct-translate/ja.html"><link rel="alternate" hreflang="ko" href="https://qq244358862.github.io/zhijie-direct-translate/ko.html"><link rel="alternate" hreflang="fr" href="https://qq244358862.github.io/zhijie-direct-translate/fr.html"><link rel="alternate" hreflang="de" href="https://qq244358862.github.io/zhijie-direct-translate/de.html"><link rel="alternate" hreflang="es" href="https://qq244358862.github.io/zhijie-direct-translate/es.html"><link rel="alternate" hreflang="x-default" href="https://qq244358862.github.io/zhijie-direct-translate/"><link rel="canonical" href="https://qq244358862.github.io/zhijie-direct-translate/"></head>
+<body data-auto="">
   <a class="skip" href="#main" data-t="skip">跳到正文</a>
-  <header class="header"><div class="shell header-inner">
-    <a class="brand" href="#"><img src="./favicon.svg" alt="" width="34" height="34"><span><strong data-t="brand">直接翻译</strong><small>Direct Translate</small></span></a>
-    <nav aria-label="主导航" data-ta="nav"><a href="#features" data-t="navFeatures">功能</a><a href="#start" data-t="navStart">开始使用</a><a href="#feedback" data-t="navFeedback">反馈</a></nav>
-    <label class="language"><span class="sr-only" data-t="language">网站语言</span><select id="language"><option value="auto" data-t="auto">跟随浏览器</option><option value="zh_CN">简体中文</option><option value="zh_TW">繁體中文</option><option value="en">English</option></select></label>
-  </div></header>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><img src="./favicon.svg" alt="" width="36" height="36"><strong data-t="brand">直接翻译</strong></a>
+      <nav data-ta="nav" aria-label="主导航">
+        <a href="#features" data-t="navFeatures">功能</a>
+        <a href="#languages" data-t="navLang">支持语言</a>
+        <a href="#start" data-t="navStart">使用指南</a>
+        <a href="#feedback" data-t="navFeedback">反馈</a>
+      </nav>
+      <label class="language"><span class="sr-only" data-t="language">网站语言</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+        <select id="language"><option value="auto" data-t="auto">跟随浏览器</option><option value="zh_CN" lang="zh-CN">简体中文</option><option value="zh_TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option></select>
+        <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+      </label>
+    </div>
+    <noscript><div class="shell static-languages" data-ta="language" aria-label="网站语言"><a lang="zh-CN" href="./zh-CN.html" aria-current="page">简体中文</a><a lang="zh-TW" href="./zh-TW.html">繁體中文</a><a lang="en" href="./en.html">English</a><a lang="ja" href="./ja.html">日本語</a><a lang="ko" href="./ko.html">한국어</a><a lang="fr" href="./fr.html">Français</a><a lang="de" href="./de.html">Deutsch</a><a lang="es" href="./es.html">Español</a></div></noscript>
+  </header>
   <main id="main">
-    <section class="hero shell">
-      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">本地优先的浏览器翻译工具</span></p>
-        <h1 data-t="headline">读懂另一种语言，
-不打断思路。</h1>
-        <p class="lead" data-t="lead">在网页里读中英双语，选中文字查看译文与解释。英文单词可查词、听本地发音。在 PDF 里保留原页，输入文字也能直接翻译。</p>
-        <div class="hero-actions"><a class="button primary" href="#start" data-t="start">开始使用 ↗</a><a class="button secondary" href="#feedback" data-t="giveFeedback">反馈与建议 →</a></div>
-        <p class="availability"><span data-t="browsers">Chrome / Edge 138+</span><span aria-hidden="true">·</span><span data-t="uiLanguages">简体中文 / 繁體中文 / English</span></p>
+    <section class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">Chrome 与 Edge 浏览器扩展</span></p>
+        <h1 data-t="headline">读懂外文，
+不必离开网页。</h1>
+        <p class="lead" data-t="lead">在网页和 PDF 里对照原文与译文。选中生词查释义，写好回复后连按三次空格，就能在输入框里翻译。</p>
+        <div class="hero-actions">
+          <a id="download-link" class="button primary" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">前往 Chrome 应用商店</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+          <a class="guide" href="#start"><span data-t="start">查看使用指南</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="download-pending" class="small" data-t="downloadPending" hidden="">商店链接暂不可用。</p>
+        <p class="availability" data-t="availability">无需注册 · 浏览器版本 138 及以上</p>
       </div>
-      <div class="preview" aria-label="功能示意" data-ta="previewLabel">
-        <div class="preview-top"><span class="window-dots" aria-hidden="true">● ● ●</span><span data-t="previewNote">功能示意</span><span class="preview-badge">ZT</span></div>
-        <div class="preview-tabs" role="tablist" aria-label="功能预览" data-ta="previewTabs"><button id="tab-web" role="tab" aria-controls="demo-web" aria-selected="true" tabindex="0" data-demo="web" data-t="web">网页</button><button id="tab-pdf" role="tab" aria-controls="demo-pdf" aria-selected="false" tabindex="-1" data-demo="pdf" data-t="pdf">PDF</button><button id="tab-input" role="tab" aria-controls="demo-input" aria-selected="false" tabindex="-1" data-demo="input" data-t="input">输入框</button></div>
-        <div id="demo-web" class="demo" role="tabpanel" aria-labelledby="tab-web"><p class="demo-kicker">A SMALL IDEA, WELL UNDERSTOOD</p><h2>Good ideas deserve<br>to be understood.</h2><div class="translated"><span class="translation-mark" aria-hidden="true">译</span><p>好想法，值得被读懂。</p></div><div class="demo-lines" aria-hidden="true"><i></i><i></i><i></i></div><p class="demo-caption" data-t="webDemo">原文与译文一起读，随时切回原文。</p></div>
-        <div id="demo-pdf" class="demo" role="tabpanel" aria-labelledby="tab-pdf" hidden=""><div class="paper"><span class="paper-page">01 / 12</span><p class="demo-kicker">READ AT YOUR PACE</p><h2>Keep your place.</h2><div class="translated"><span class="translation-mark" aria-hidden="true">译</span><p>读到哪里，保存到哪里。</p></div><div class="demo-lines" aria-hidden="true"><i></i><i></i><i></i></div></div><p class="saved"><span aria-hidden="true">✓</span> <span data-t="pdfDemo">默认将原 PDF、译文与段落位置保存于本机。</span></p></div>
-        <div id="demo-input" class="demo" role="tabpanel" aria-labelledby="tab-input" hidden=""><p class="demo-kicker" data-t="inputDemoTitle">输入文字，也能直接翻译</p><div class="demo-input-box"><span id="demo-input-value">你好，世界。</span><span class="caret" aria-hidden="true"></span></div><button id="demo-trigger" class="space-trigger"><span><kbd>Space</kbd><kbd>Space</kbd><kbd>Space</kbd></span><strong data-t="tryDemo">点击看看替换效果</strong></button><p class="demo-caption" data-t="inputDemo">开启持续启用开关后，快速连按三次空格，直接替换。不会自动搜索或提交表单。</p><p class="demo-disclaimer" data-t="demoDisclaimer">这是交互示意，不会请求翻译服务。</p></div>
-        <div class="preview-footer"><span class="dot"></span><span data-t="previewFooter">你选择内容，工具处理语言。</span></div>
+      <div class="preview" role="region" data-ta="previewLabel" id="demo" aria-label="交互示例">
+        <div class="preview-top">
+          <div class="preview-tabs" role="tablist" data-ta="previewLabel" aria-label="交互示例">
+            <button id="tab-web" role="tab" aria-controls="demo-web" aria-selected="true" data-demo="web"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9h18M7 6.5h.1"></path></svg><span data-t="web">网页</span></button>
+            <button id="tab-pdf" role="tab" aria-controls="demo-pdf" aria-selected="false" tabindex="-1" data-demo="pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"></path></svg>PDF</button>
+            <button id="tab-input" role="tab" aria-controls="demo-input" aria-selected="false" tabindex="-1" data-demo="input"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 5-1L21 7l-4-4L5 15zM14 6l4 4"></path></svg><span data-t="input">输入框</span></button>
+          </div>
+          <span class="preview-version"><span data-t="previewNote">新版预览</span> · <b data-version="">v0.13.1</b></span>
+        </div>
+        <div class="pair">
+          <label><span class="sr-only" data-t="source">原文语言</span><select id="from"><option value="zh">简体中文</option><option value="zh-Hant">繁体中文</option><option value="en">英语</option><option value="ja" selected="">日语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="de">德语</option><option value="es">西班牙语</option><option value="pt">葡萄牙语</option><option value="it">意大利语</option><option value="ru">俄语</option><option value="ar">阿拉伯语</option><option value="th">泰语</option><option value="vi">越南语</option><option value="id">印度尼西亚语</option><option value="hi">印地语</option><option value="tr">土耳其语</option><option value="nl">荷兰语</option><option value="pl">波兰语</option><option value="uk">乌克兰语</option><option value="sv">瑞典语</option><option value="da">丹麦语</option><option value="no">挪威语</option><option value="fi">芬兰语</option><option value="el">希腊语</option><option value="he">希伯来语</option><option value="cs">捷克语</option><option value="hu">匈牙利语</option><option value="ro">罗马尼亚语</option><option value="bg">保加利亚语</option><option value="hr">克罗地亚语</option><option value="sk">斯洛伐克语</option><option value="sl">斯洛文尼亚语</option><option value="lt">立陶宛语</option><option value="bn">孟加拉语</option><option value="mr">马拉地语</option><option value="ta">泰米尔语</option><option value="te">泰卢固语</option><option value="kn">卡纳达语</option></select></label>
+          <button id="swap" data-ta="swap" aria-label="交换语言"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"></path></svg></button>
+          <label><span class="sr-only" data-t="target">目标语言</span><select id="to"><option value="zh" selected="">简体中文</option><option value="zh-Hant">繁体中文</option><option value="en">英语</option><option value="ja">日语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="de">德语</option><option value="es">西班牙语</option><option value="pt">葡萄牙语</option><option value="it">意大利语</option><option value="ru">俄语</option><option value="ar">阿拉伯语</option><option value="th">泰语</option><option value="vi">越南语</option><option value="id">印度尼西亚语</option><option value="hi">印地语</option><option value="tr">土耳其语</option><option value="nl">荷兰语</option><option value="pl">波兰语</option><option value="uk">乌克兰语</option><option value="sv">瑞典语</option><option value="da">丹麦语</option><option value="no">挪威语</option><option value="fi">芬兰语</option><option value="el">希腊语</option><option value="he">希伯来语</option><option value="cs">捷克语</option><option value="hu">匈牙利语</option><option value="ro">罗马尼亚语</option><option value="bg">保加利亚语</option><option value="hr">克罗地亚语</option><option value="sk">斯洛伐克语</option><option value="sl">斯洛文尼亚语</option><option value="lt">立陶宛语</option><option value="bn">孟加拉语</option><option value="mr">马拉地语</option><option value="ta">泰米尔语</option><option value="te">泰卢固语</option><option value="kn">卡纳达语</option></select></label>
+        </div>
+        <div class="sample" id="demo-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="landscape" aria-hidden="true"></div>
+          <div class="passage">
+            <div class="source" data-example="from" dir="auto" lang="ja"><h2 data-part="title">京都の春</h2><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="translated" data-example="to" dir="auto" lang="zh-Hans"><h2 data-part="title">京都的春天</h2><p data-part="line">傍晚，我们沿着河边散步。</p></div>
+          </div>
+        </div>
+        <div class="sample" id="demo-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden="">
+          <div class="spread">
+            <div class="sheet" data-example="from" dir="auto" lang="ja"><small>01 / 12</small><h2 data-part="title">京都の春</h2><div class="landscape"></div><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="sheet" data-example="to" dir="auto" lang="zh-Hans"><small>01 / 12</small><h2 data-part="title">京都的春天</h2><p data-part="line">傍晚，我们沿着河边散步。</p><div class="print-lines" aria-hidden="true"></div></div>
+          </div>
+          <p class="demo-note" data-t="demoPdf">原页和译文并排阅读</p>
+        </div>
+        <div class="sample" id="demo-input" role="tabpanel" aria-labelledby="tab-input" hidden="">
+          <p class="overline" data-t="demoInputTitle">写一条消息</p>
+          <p id="demo-input-value" dir="auto" data-example="from" data-part="reply" lang="ja">明日の朝、駅で会いましょう。</p>
+          <button id="demo-trigger" aria-pressed="false"><span aria-hidden="true"><kbd>Space</kbd><kbd>Space</kbd><kbd>Space</kbd></span><b data-t="demoTry">试试三次空格</b></button>
+          <p class="demo-note" data-t="demoInputNote">只替换文字，不会发送消息。</p>
+        </div>
+        <div class="preview-footer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"></path></svg><span data-t="previewFooter">切换语言试试 · 仅演示预设例句，不联网翻译</span></div>
       </div>
     </section>
-    <div class="promise shell"><p data-t="promise">从整页阅读，到一个单词。</p><span class="version">v<span data-version="">0.8.5</span><span data-t="devVersion"> · 功能说明</span></span></div>
-    <p class="accuracy-note shell" data-t="accuracyNote">机器翻译和 OCR 可能有误。合同、金额、医疗等重要内容，请核对原文。</p>
-    <section id="features" class="features shell" aria-labelledby="features-heading">
-      <div class="section-heading"><p class="eyebrow" data-t="featuresEyebrow">让翻译融入阅读</p><h2 id="features-heading" data-t="featuresTitle">常用的事，少走一步。</h2></div>
+    <section class="shell languages" id="languages" aria-labelledby="languages-title">
+      <div class="intro">
+        <p class="overline"><span data-t="previewNote">新版预览</span> · <span data-version="">v0.13.1</span></p>
+        <h2 id="languages-title" data-t="languageTitle">39 种语言，试试你常用的组合。</h2>
+        <p data-t="languageBody">点选一种语言，查看上方示例。新版扩展可自动识别原文，也能手动选两种语言互换。实际可用的组合取决于浏览器语言包或你使用的 API。</p>
+        <p class="release" data-t="previewRelease">新版功能预览，商店安装版可能尚未包含这些功能。</p>
+      </div>
+      <div class="picker">
+        <div id="language-list"><button type="button" data-code="zh" aria-pressed="true">简体中文</button><button type="button" data-code="zh-Hant" aria-pressed="false">繁体中文</button><button type="button" data-code="en" aria-pressed="false">英语</button><button type="button" data-code="ja" aria-pressed="false">日语</button><button type="button" data-code="ko" aria-pressed="false">韩语</button><button type="button" data-code="fr" aria-pressed="false">法语</button><button type="button" data-code="de" aria-pressed="false">德语</button><button type="button" data-code="es" aria-pressed="false">西班牙语</button><button type="button" data-code="pt" hidden="" aria-pressed="false">葡萄牙语</button><button type="button" data-code="it" hidden="" aria-pressed="false">意大利语</button><button type="button" data-code="ru" hidden="" aria-pressed="false">俄语</button><button type="button" data-code="ar" hidden="" aria-pressed="false">阿拉伯语</button><button type="button" data-code="th" hidden="" aria-pressed="false">泰语</button><button type="button" data-code="vi" hidden="" aria-pressed="false">越南语</button><button type="button" data-code="id" hidden="" aria-pressed="false">印度尼西亚语</button><button type="button" data-code="hi" hidden="" aria-pressed="false">印地语</button><button type="button" data-code="tr" hidden="" aria-pressed="false">土耳其语</button><button type="button" data-code="nl" hidden="" aria-pressed="false">荷兰语</button><button type="button" data-code="pl" hidden="" aria-pressed="false">波兰语</button><button type="button" data-code="uk" hidden="" aria-pressed="false">乌克兰语</button><button type="button" data-code="sv" hidden="" aria-pressed="false">瑞典语</button><button type="button" data-code="da" hidden="" aria-pressed="false">丹麦语</button><button type="button" data-code="no" hidden="" aria-pressed="false">挪威语</button><button type="button" data-code="fi" hidden="" aria-pressed="false">芬兰语</button><button type="button" data-code="el" hidden="" aria-pressed="false">希腊语</button><button type="button" data-code="he" hidden="" aria-pressed="false">希伯来语</button><button type="button" data-code="cs" hidden="" aria-pressed="false">捷克语</button><button type="button" data-code="hu" hidden="" aria-pressed="false">匈牙利语</button><button type="button" data-code="ro" hidden="" aria-pressed="false">罗马尼亚语</button><button type="button" data-code="bg" hidden="" aria-pressed="false">保加利亚语</button><button type="button" data-code="hr" hidden="" aria-pressed="false">克罗地亚语</button><button type="button" data-code="sk" hidden="" aria-pressed="false">斯洛伐克语</button><button type="button" data-code="sl" hidden="" aria-pressed="false">斯洛文尼亚语</button><button type="button" data-code="lt" hidden="" aria-pressed="false">立陶宛语</button><button type="button" data-code="bn" hidden="" aria-pressed="false">孟加拉语</button><button type="button" data-code="mr" hidden="" aria-pressed="false">马拉地语</button><button type="button" data-code="ta" hidden="" aria-pressed="false">泰米尔语</button><button type="button" data-code="te" hidden="" aria-pressed="false">泰卢固语</button><button type="button" data-code="kn" hidden="" aria-pressed="false">卡纳达语</button></div>
+        <button id="show-languages" aria-controls="language-list" aria-expanded="false"><span data-t="allLanguages">查看全部 39 种语言</span> <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section class="shell features" id="features" aria-labelledby="features-title">
+      <p class="overline" data-t="navFeatures">功能</p>
+      <h2 id="features-title" data-t="featureTitle">在你需要的地方翻译。</h2>
       <div class="feature-grid">
-        <article><span class="feature-number">01 / WEB</span><h3 data-t="webTitle">留在网页里阅读</h3><p data-t="webBody">双语、仅译文、原文，随时切换。阅读目标可选简体中文或英语，也可开启整页自动翻译。中文语义查找用于当前英文网页；复杂页面仍可能需要适配。</p></article>
-        <article><span class="feature-number">02 / PDF</span><h3 data-t="pdfTitle">积累每一页成果</h3><p data-t="pdfBody">默认保存页码、原文与译文，可重译、OCR 补读及导入导出阅读包，也可仅本次阅读。0.8.5 起，在线读取要求 HTTPS 直达链接；HTTP、跳转或需登录的文件请先下载，再从本地打开。</p></article>
-        <article><span class="feature-number">03 / INPUT</span><h3 data-t="inputTitle">写完，直接翻译</h3><p data-t="inputBody">开启“三次空格翻译自动启用”并授权后，在网页文本框快速连按三次空格即可替换译文；刷新、换页、重启浏览器仍可用。快捷键支持选区与恢复原文，地址栏输入 zt 后按空格也可翻译。不会自动提交表单。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><h3 data-t="webTitle">对照阅读，查找译文</h3><p data-t="webBody">双语、仅译文和原文随时切换。用关键词搜索本页已有译文，点击结果就能回到对应段落。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 17l4-4 2 2 2-2"></path><circle cx="9" cy="9" r="1"></circle></svg><h3 data-t="pdfTitle">阅读 PDF 和图片</h3><p data-t="pdfBody">保留 PDF 原页，按段阅读译文。右键点击网页图片即可翻译。图片和扫描件的文字识别目前支持印刷体英文、德文。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 15h8"></path></svg><h3 data-t="inputTitle">写完回复，原地翻译</h3><p data-t="inputBody">启用快捷操作后，连按三次空格翻译输入框里的文字，不自动提交。输入翻译的方向可以和网页阅读不同。</p></article>
+        <article id="selection"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6v12M8 6h6M8 18h6M7 9H3v6h4M15 9h6v6h-6"></path></svg><h3 data-t="selectionTitle">划词查释义</h3><p data-t="selectionBody">开启划词翻译后，选中最多 4,000 个字符看译文。英文单词可联网查词、点击听本机发音；使用 API 还可查看解释和例句。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M19 4v16M17 15l2 3 2-3"></path></svg><h3 data-t="menuTitle">滑动菜单优先翻译</h3><p data-t="menuBody">网页翻译开启后，展开侧栏或滚动长菜单，新版优先翻译眼前的选项。动画结束后还会再检查，减少漏译。</p></article>
+        <article id="reading-options"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M7 10V8a5 5 0 1 1 10 0v2M12 14v3"></path></svg><h3 data-t="localTitle">本地翻译或自选 API</h3><p data-t="localBody">浏览器支持时，可在本机翻译，首次使用可能需要下载语言包。也可以配置兼容 OpenAI 的 API，确认发送范围后使用，费用由服务商决定。</p></article>
       </div>
     </section>
-    <section id="selection" class="features shell" aria-labelledby="selection-heading"><div class="section-heading"><p class="eyebrow" data-t="selectionEyebrow">新增 · 划词翻译</p><h2 id="selection-heading" data-t="selectionTitle">不懂的地方，选中就能看。</h2><p data-t="selectionIntro">开启后，选中中文或英文，按阅读目标查看译文。卡片保持位置，信息逐步展开；读完按 Esc 或关闭，继续阅读。</p></div><div class="feature-grid"><article><span class="feature-number">WORD</span><h3 data-t="selectionWordTitle">单词：音标、词义与发音</h3><p data-t="selectionWordBody">英文单词可查词典音标、英语词义，并点击使用设备本地英语语音朗读。API 还可按阅读目标生成解释与例句。中文选区可译为英语，但没有中文词典或中文朗读。</p></article><article><span class="feature-number">PASSAGE</span><h3 data-t="selectionPassageTitle">段落：译文、讲解与重点词</h3><p data-t="selectionPassageBody">一次选中最多 4,000 字符，查看中文或英文译文。API 可讲解句意，并为英文原文列出最多 5 个英文重点词或短语，支持查词后返回原段落。</p></article><article><span class="feature-number">ENABLE</span><h3 data-t="selectionEnableTitle">开启一次，随时划选</h3><p data-t="selectionEnableBody">独立开关默认关闭。开启并授权后，刷新或重启浏览器仍有效，不必每页点击插件图标。支持普通网页正文与开放 Shadow DOM；输入区域、图片文字和浏览器内置页面不在划词范围内。</p></article></div><p class="accuracy-note" data-t="selectionData">只处理选中文字，不额外发送相邻正文。英文单词发送至 Free Dictionary API 查词，本地翻译也会联网查词；API 翻译与解释按服务商计费。结果仅在本页内存保留最多 50 项，不新增阅读历史。</p></section>
-    <section class="approach shell" aria-labelledby="approach-title"><div><p class="eyebrow" data-t="approachEyebrow">选择清楚，使用安心</p><h2 id="approach-title" data-t="approachTitle">翻译方式，由你决定。</h2></div><div class="approach-items"><article><h3 data-t="localTitle">浏览器本地翻译</h3><p data-t="localBody">设备支持时在本机生成译文，首次可能下载语言包。划词的详细讲解需使用 API；音标和词义仍需联网查词。本地英语朗读仅在点击时播放。</p></article><article><h3 data-t="apiTitle">使用自己的 API</h3><p data-t="apiBody">支持 OpenAI-compatible 服务。启用前显示接收地址和发送范围，由你确认有权发送；文字发送到你配置的服务，按服务商计费。设置中可撤回确认。</p></article><article><h3 data-t="scopeTitle">知道当前支持什么</h3><p data-t="scopeBody">网页、PDF 和划词支持中英互译，阅读目标与界面语言独立，不承诺任意语言互译。输入翻译另有多种目标语言。OCR 支持印刷英文、德文，暂不支持中文图片识别。</p></article></div></section>
-    <section id="reading-options" class="features shell" aria-labelledby="reading-options-heading">
-      <div class="section-heading"><p class="eyebrow" data-t="readingOptionsEyebrow">阅读方式与保存选择</p><h2 id="reading-options-heading" data-t="readingOptionsTitle">需要时自动，保存前有选择。</h2><p data-t="readingOptionsIntro">默认手动读取网页、自动保存 PDF。自动翻译和临时阅读都由你选择。</p></div>
-      <div class="feature-grid">
-        <article><span class="feature-number">04 / AUTO</span><h3 data-t="autoTitle">打开网页自动翻译</h3><p data-t="autoBody">开关默认关闭。启用并授权后，新打开或刷新的普通网页可以在后台翻译，关闭侧栏也能运行；沿用当前翻译服务，API 可能计费。关闭开关停止任务，保留已完成译文；PDF 使用独立阅读页。</p></article>
-        <article><span class="feature-number">05 / SESSION</span><h3 data-t="temporaryTitle">PDF 仅本次阅读</h3><p data-t="temporaryBody">打开文件或导入阅读包前选择。原 PDF、原文和译文只在当前阅读窗口保留，关闭后丢失，不写入文档记录或译文缓存。临时模式使用 API 时仍会发送待译文字；不会删除已有记录和外部备份。</p></article>
-        <article><span class="feature-number">06 / DATA</span><h3 data-t="deleteTitle">清楚保存，也清楚删除</h3><p data-t="deleteBody">删除文档时清理原 PDF、阅读成果及关联译文缓存；无法归属的历史缓存会在确认中提示。其他文档长期记录保留，导出备份和服务商中的数据需另行处理。</p></article>
+    <section class="start" id="start"><div class="shell">
+      <div><p class="overline" data-t="navStart">使用指南</p><h2 data-t="startTitle">从一篇文章开始。</h2><a class="button secondary" id="install-link" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">前往 Chrome 应用商店</span><span aria-hidden="true">↗</span></a></div>
+      <ol class="steps">
+        <li><h3 data-t="step1Title">安装并固定扩展</h3><p data-t="step1Body">从 Chrome 应用商店安装「直接翻译」，在扩展菜单中固定图标。安装版本以商店显示为准。</p></li>
+        <li><h3 data-t="step2Title">选择阅读语言</h3><p data-t="step2Body">打开普通网页，点击工具栏图标，在浮窗中选目标语言，点「翻译此页」。更新扩展后，请刷新已打开的网页。</p></li>
+        <li><h3 data-t="step3Title">切换阅读方式</h3><p data-t="step3Body">点「原文」可还原网页并暂停补译。只想停止新内容翻译、保留现有译文时，点「停止翻译」。</p></li>
+      </ol>
+    </div></section>
+    <section class="shell faq data-faq" id="faq">
+      <div><h2 data-t="faqTitle">常见问题</h2><p class="small" data-t="faqAccuracy">机器翻译和文字识别可能有误，重要内容请核对原文。</p></div>
+      <div>
+        <details><summary data-t="faqLang">如何切换官网、插件界面和翻译语言？</summary><p data-t="faqLangBody">官网右上角有 8 种语言，可跟随浏览器。插件在「更多工具 → 设置 → 界面语言」选择简体中文、繁体中文或英语。网页、PDF 和划词共用阅读方向，输入翻译可单独设置。</p></details>
+        <details><summary data-t="faqMenu">为什么有的菜单还是原文？</summary><p data-t="faqMenuBody">确认本页已开始翻译。使用旧版 API 设置时，请检查是否已确认发送后续出现的文字。每页累计最多 800 项或 40 万字符。浏览器自身菜单、画布和受限的嵌入内容不在整页翻译范围内。</p></details>
+        <details><summary data-t="faqData">哪些资料会保存在本机？</summary><p data-t="faqDataBody">默认加密保存 PDF、阅读进度、译文缓存和 API 设置。打开或导入 PDF 前选「仅本次阅读」可不保存这次记录。导出的阅读包中包含完整的 PDF 原件，且未加密。</p></details>
+        <details><summary data-t="faqApi">使用 API 会发送哪些内容？</summary><p data-t="faqApiBody">确认后，待译文字会直接发送给所选服务，包括后续显示的菜单和消息。PDF 可能附带相邻上下文，图片仅发送识别文字。自动翻译默认关闭。查英文单词时，本地模式也会连接 Free Dictionary API。</p></details>
       </div>
     </section>
-    <section id="start" class="start shell" aria-labelledby="start-heading"><div class="section-heading"><p class="eyebrow" data-t="startEyebrow">开始使用</p><h2 id="start-heading" data-t="startTitle">装好后，打开一篇文章。</h2><p data-t="startIntro">从 Chrome 应用商店安装。本页含待发布的 0.8.5 功能说明，可安装版本以商店页面为准。</p></div><div class="install-layout"><ol class="steps"><li><h3 data-t="step1Title">打开商店页面</h3><p data-t="step1Body">点击下方“前往 Chrome 应用商店”，核对名称“直接翻译”和开发者信息。</p></li><li><h3 data-t="step2Title">添加到浏览器</h3><p data-t="step2Body">在商店页面点击添加并按浏览器提示安装。商店安装无需开启开发者模式；更新由浏览器通过商店分发。</p></li><li><h3 data-t="step3Title">点击图标，开始阅读</h3><p data-t="step3Body">固定工具栏图标，打开中文或英文文章，选择阅读目标后读取并翻译。使用自己的 API 前，在设置中确认接收地址与发送范围。更新后刷新已有网页。</p></li></ol><aside class="install-card"><span class="install-mark" aria-hidden="true">↗</span><h3 data-t="installCardTitle">准备好你的阅读工具</h3><p data-t="installCardBody">界面可跟随浏览器，也可手动切换简体中文、繁体中文、英文。界面语言与翻译目标独立。</p><a id="download-link" class="button primary" data-t="download" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer">前往 Chrome 应用商店</a><p id="download-pending" class="small" data-t="downloadPending" hidden="">安装入口暂不可用，请稍后重试。</p><a id="project-link" class="text-link" data-t="project" href="https://github.com/qq244358862/zhijie-direct-translate" target="_blank" rel="noopener noreferrer">查看 GitHub 项目 ↗</a></aside></div></section>
-    <section id="feedback" class="feedback" aria-labelledby="feedback-title"><div class="shell"><div class="section-heading"><p class="eyebrow" data-t="feedbackEyebrow">一起把工具做得更好</p><h2 id="feedback-title" data-t="feedbackTitle">遇到问题，告诉我们。</h2><p data-t="feedbackIntro">用你习惯的语言反馈。版本、浏览器和复现步骤，会帮助我们更快定位。</p></div><div class="feedback-grid">
-      <article id="issue-card"><span class="feedback-kind" data-t="publicKind">公开 · 需要 GitHub 账号</span><h3 data-t="bugTitle">报告问题</h3><p data-t="bugBody">翻译未替换、PDF 显示异常或某一步无法完成？提交问题后可以跟踪处理进展。</p><a id="bug-link" class="button secondary" data-t="bugAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer">提交问题 ↗</a></article>
-      <article id="idea-card"><span class="feedback-kind" data-t="publicKind">公开 · 需要 GitHub 账号</span><h3 data-t="ideaTitle">提出建议</h3><p data-t="ideaBody">希望增加一种语言、改进某个操作，或有更好的阅读方式？告诉我们使用场景。</p><a id="idea-link" class="button secondary" data-t="ideaAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=feature-request.yml" target="_blank" rel="noopener noreferrer">提出建议 ↗</a></article>
-      <article id="email-card"><span class="feedback-kind" data-t="emailKind">私密 · 无需 GitHub 账号</span><h3 data-t="emailTitle">邮件反馈</h3><p data-t="emailBody">不方便公开的问题可以发邮件。点击后打开邮件程序，由你检查并发送。</p><a id="email-link" class="button secondary" data-t="emailAction" href="mailto:hello@tianmengdesign.com?subject=%5B%E7%9B%B4%E6%8E%A5%E7%BF%BB%E8%AF%91%5D%20%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88">写反馈邮件 ↗</a></article>
-      <article id="form-card" hidden=""><span class="feedback-kind" data-t="formKind">反馈表单</span><h3 data-t="formTitle">填写反馈表单</h3><p data-t="formBody">用简短表单描述问题或建议。打开后请查看表单的登录要求和信息说明。</p><a id="form-link" class="button secondary" data-t="formAction">打开表单 ↗</a></article>
-      <article id="discussion-card" hidden=""><span class="feedback-kind">GitHub Discussions</span><h3 data-t="discussionTitle">交流使用经验</h3><p data-t="discussionBody">讨论阅读方法与功能想法，看看其他用户如何使用。</p><a id="discussion-link" class="button secondary" data-t="discussionAction">参与讨论 ↗</a></article>
-    </div><p class="feedback-note" data-t="feedbackNote">GitHub 问题和建议是公开的。请不要上传 API Key、密码或私人文档；截图前请遮挡个人信息。</p><p class="small"><a id="existing-issues" class="text-link" data-t="existingIssues" href="https://github.com/qq244358862/zhijie-direct-translate/issues" target="_blank" rel="noopener noreferrer">先看看已有反馈 ↗</a></p></div></section>
-    <section class="faq shell" aria-labelledby="faq-title"><div class="section-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title" data-t="faqTitle">开始前，了解这几件事。</h2></div><details><summary data-t="faqAccount">需要注册账号吗？</summary><p data-t="faqAccountBody">插件本身不需要账号。浏览器本地翻译取决于设备支持；使用自己的 API 时，需要相应服务的配置或密钥。GitHub 公开反馈需要 GitHub 账号。</p></details><details><summary data-t="faqData">阅读数据保存在哪里？</summary><p data-t="faqDataBody">译文缓存和 PDF 阅读成果在当前浏览器自动加密保存，无需设置密码。完整浏览器资料被复制或设备被控制时仍可能被读取。文档记录不自动过期，卸载或清除浏览器资料会删除记录；导出的阅读包未加密，备份须妥善保管。</p></details><details><summary data-t="faqPdf">能导出普通译文 PDF 吗？</summary><p data-t="faqPdfBody">目前导出阅读包 ZIP，包含完整原 PDF、已保存原文与译文、排版数据，可导入后继续阅读；不会导出 API Key。阅读包未加密，只能处理有权使用的资料，公开传播须取得相应授权。删除扩展内记录不会删除备份。普通译文 PDF 导出尚未提供，OCR 也可能漏字。</p></details><details><summary data-t="faqSite">这个网站会读取我的文档吗？</summary><p data-t="faqSiteBody">这个介绍页不访问扩展数据、文档或剪贴板，也不内嵌统计或第三方表单。反馈链接会打开对应服务；只有你选择提交的内容才会进入反馈渠道。</p></details></section>
-    <section class="faq shell" aria-labelledby="persistent-help"><h2 id="persistent-help" data-t="faqPersistent">为什么三次空格或划词翻译没有自动生效？</h2><p data-t="faqPersistentBody">两个功能各有独立开关，默认关闭。在插件主页开启所需功能并完成授权。商店更新后刷新已打开的网页；之后无需每页重新开启。撤销网站权限、受限页面或不支持的输入框可能使功能不可用。</p></section>
-    <section class="faq shell data-faq" aria-labelledby="data-faq-title">
-      <div class="section-heading"><p class="eyebrow" data-t="dataFaqEyebrow">API 与资料处理</p><h2 id="data-faq-title" data-t="dataFaqTitle">发送什么，由谁接收？</h2></div>
-      <details><summary data-t="faqConsent">什么时候需要确认 API 发送？</summary><p data-t="faqConsentBody">首次配置、旧版未确认配置、更换接收地址，或从手动扩大到后台自动翻译时，需要查看告知并确认有权发送。同一地址与范围可保留确认，设置中可撤回；撤回后关闭自动 API 翻译并阻止新的 API 请求。取消不会保存本次配置，也不会发送翻译内容。</p></details>
-      <details><summary data-t="faqApiText">API 会收到哪些文字？</summary><p data-t="faqApiTextBody">网页翻译发送提取的文字，输入翻译发送待译文字；开启自动翻译后，新网页也可能在后台发送。PDF 发送待译段落，并附带当前页最多 20,000 字符、上一页结尾和下一页开头各最多 1,200 字符的上下文；不把原 PDF 文件作为翻译附件上传。费用与接收方的数据留存按所选服务商规则执行。 划词只发送所选文字用于翻译与解释，单词另发送至 Free Dictionary API 查词。</p></details>
-      <details><summary data-t="faqKey">API Key 会进入文档或阅读包吗？</summary><p data-t="faqKeyBody">Key 在当前浏览器的扩展设置中自动加密保存，不同步，也不进入 PDF 记录、译文缓存或导出包。它随 API 请求用于向你配置的服务认证。加密密钥在同一浏览器存储中，不是系统或硬件保险库，完整浏览器资料被复制或设备被控制仍可能暴露 Key。可在设置清除本机 Key；服务商处的撤销需另行操作。</p></details>
-      <details><summary data-t="faqConfidential">保密或无法确认授权的资料怎么办？</summary><p data-t="faqConfidentialBody">涉及国家秘密的资料不得使用本扩展联网翻译。企业保密资料、个人信息或受限制文档，先核实处理与发送权限及单位规定。无法确认时取消 API 操作，咨询所属单位的保密或合规负责人。扩展不能鉴定国家秘密，用户确认也不代表资料已通过合规审查。</p></details>
+    <section class="shell feedback" id="feedback">
+      <h2 data-t="feedbackTitle">遇到问题，或有新想法？</h2>
+      <div class="actions">
+        <a id="bug-link" class="button primary" data-t="bugAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer">报告问题</a>
+        <a id="idea-link" class="button secondary" data-t="ideaAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=feature-request.yml" target="_blank" rel="noopener noreferrer">提出建议</a>
+        <span id="email-card"><a id="email-link" class="button secondary" data-t="emailAction" href="mailto:hello@tianmengdesign.com?subject=%5B%E7%9B%B4%E6%8E%A5%E7%BF%BB%E8%AF%91%5D%20%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88&amp;body=%E5%B7%B2%E5%AE%89%E8%A3%85%E7%9A%84%E7%89%88%E6%9C%AC%EF%BC%9A%0D%0A%0D%0A%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%EF%BC%9A%0D%0A%0D%0A%E5%A4%8D%E7%8E%B0%E6%AD%A5%E9%AA%A4%EF%BC%9A%0D%0A%0D%0A%E9%A2%84%E6%9C%9F%E7%BB%93%E6%9E%9C%EF%BC%9A%0D%0A%0D%0A%E5%AE%9E%E9%99%85%E7%BB%93%E6%9E%9C%EF%BC%9A%0D%0A%0D%0A%E8%AF%B7%E5%8B%BF%E9%99%84%E4%B8%8A%E5%AF%86%E9%92%A5%E3%80%81%E5%AF%86%E7%A0%81%E6%88%96%E7%A7%81%E4%BA%BA%E6%96%87%E6%A1%A3%E3%80%82">邮件反馈</a></span>
+        <span id="form-card" hidden=""><a id="form-link" class="button secondary" data-t="formAction">填写表单</a></span>
+        <span id="discussion-card" hidden=""><a id="discussion-link" class="button secondary" data-t="discussionAction">参与讨论</a></span>
+      </div>
+      <p class="small" data-t="feedbackNote">可用熟悉的语言来信。GitHub 反馈公开且需要账号；邮件无需 GitHub 账号。请勿附上密钥、密码或私人文档。</p><a class="guide" id="existing-issues" data-t="existingIssues" href="https://github.com/qq244358862/zhijie-direct-translate/issues" target="_blank" rel="noopener noreferrer">查看已有反馈</a>
     </section>
   </main>
-  <footer class="footer shell"><span data-t="footerBrand">直接翻译 · Direct Translate</span><p data-t="footerNote">为专注阅读而做。第三方组件声明可在软件的许可页面查看。</p><a id="privacy-link" href="./privacy.html" data-t="privacyPolicy">隐私政策</a><a href="#feedback" data-t="navFeedback">反馈</a></footer>
+  <footer class="shell footer"><a class="brand" href="#main"><img src="./favicon.svg" alt="" width="26" height="26"><strong data-t="brand">直接翻译</strong></a><a id="project-link" data-t="project" href="https://github.com/qq244358862/zhijie-direct-translate" target="_blank" rel="noopener noreferrer">项目主页</a><a id="privacy-link" href="./privacy.html#zh-CN" data-t="privacyPolicy">隐私政策</a><a href="#feedback" data-t="navFeedback">反馈</a></footer>
   <div id="site-status" class="sr-only" role="status" aria-live="polite"></div>
-  <script type="module" src="./site.js"></script>
+
 
 </body></html>

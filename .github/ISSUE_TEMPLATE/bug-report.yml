@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: "Extension version / 软件版本 / 軟體版本"
-      placeholder: "e.g. 0.7.0"
+      placeholder: "e.g. 0.12.1"
     validations:
       required: true
   - type: input
@@ -25,6 +25,10 @@ body:
       label: "Affected feature / 出问题的功能 / 受影響功能"
       options:
         - "Webpage translation / 网页翻译 / 網頁翻譯"
+        - "Menus and scrolling / 滑动菜单补译 / 捲動選單補譯"
+        - "Language selection / 语言选择 / 語言選擇"
+        - "Website and localization / 官网与本地化 / 官網與在地化"
+        - "Image translation / 图片翻译 / 圖片翻譯"
         - "Selection translation / 划词翻译 / 劃詞翻譯"
         - "PDF reading / PDF 阅读 / PDF 閱讀"
         - "Input translation / 输入翻译 / 輸入翻譯"
@@ -32,6 +36,11 @@ body:
         - "Settings or other / 设置或其他 / 設定或其他"
     validations:
       required: true
+  - type: input
+    id: languages
+    attributes:
+      label: "Language pair or site language / 翻译方向或官网语言 / 翻譯方向或官網語言"
+      placeholder: "e.g. Japanese → French, site: Español"
   - type: textarea
     id: steps
     attributes:

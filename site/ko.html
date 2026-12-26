@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Direct Translate · 웹페이지와 PDF 대조 읽기 및 입력 번역</title>
+  <meta name="description" content="웹페이지와 PDF에서 원문과 번역문을 나란히 읽으세요. 모르는 단어를 선택해 뜻을 찾고, 스페이스바를 세 번 눌러 입력한 답장을 바로 번역하세요.">
+  <meta name="theme-color" content="#155847">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>
+    .language,.preview-tabs,.pair,.preview-footer,#show-languages,.picker{display:none!important}
+    .languages{display:block}
+    .static-languages{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 0;font-size:14px}
+    .static-languages a:hover,.static-languages [aria-current]{text-decoration:underline;text-underline-offset:4px}
+  </style></noscript>
+  <script defer="" src="./config.js"></script>
+  <script defer="" src="./messages.js"></script>
+  <script defer="" src="./site.js"></script>
+<link rel="alternate" hreflang="zh-CN" href="https://qq244358862.github.io/zhijie-direct-translate/zh-CN.html"><link rel="alternate" hreflang="zh-TW" href="https://qq244358862.github.io/zhijie-direct-translate/zh-TW.html"><link rel="alternate" hreflang="en" href="https://qq244358862.github.io/zhijie-direct-translate/en.html"><link rel="alternate" hreflang="ja" href="https://qq244358862.github.io/zhijie-direct-translate/ja.html"><link rel="alternate" hreflang="ko" href="https://qq244358862.github.io/zhijie-direct-translate/ko.html"><link rel="alternate" hreflang="fr" href="https://qq244358862.github.io/zhijie-direct-translate/fr.html"><link rel="alternate" hreflang="de" href="https://qq244358862.github.io/zhijie-direct-translate/de.html"><link rel="alternate" hreflang="es" href="https://qq244358862.github.io/zhijie-direct-translate/es.html"><link rel="alternate" hreflang="x-default" href="https://qq244358862.github.io/zhijie-direct-translate/"><link rel="canonical" href="https://qq244358862.github.io/zhijie-direct-translate/ko.html"></head>
+<body>
+  <a class="skip" href="#main" data-t="skip">본문으로 건너뛰기</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><img src="./favicon.svg" alt="" width="36" height="36"><strong data-t="brand">Direct Translate</strong></a>
+      <nav data-ta="nav" aria-label="주요 메뉴">
+        <a href="#features" data-t="navFeatures">기능</a>
+        <a href="#languages" data-t="navLang">지원 언어</a>
+        <a href="#start" data-t="navStart">시작하기</a>
+        <a href="#feedback" data-t="navFeedback">의견 보내기</a>
+      </nav>
+      <label class="language"><span class="sr-only" data-t="language">웹사이트 언어</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+        <select id="language"><option value="auto" data-t="auto">브라우저 언어</option><option value="zh_CN" lang="zh-CN">简体中文</option><option value="zh_TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" selected="" lang="ko">한국어</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option></select>
+        <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+      </label>
+    </div>
+    <noscript><div class="shell static-languages" data-ta="language" aria-label="웹사이트 언어"><a lang="zh-CN" href="./zh-CN.html">简体中文</a><a lang="zh-TW" href="./zh-TW.html">繁體中文</a><a lang="en" href="./en.html">English</a><a lang="ja" href="./ja.html">日本語</a><a lang="ko" href="./ko.html" aria-current="page">한국어</a><a lang="fr" href="./fr.html">Français</a><a lang="de" href="./de.html">Deutsch</a><a lang="es" href="./es.html">Español</a></div></noscript>
+  </header>
+  <main id="main">
+    <section class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">Chrome 및 Edge 확장 프로그램</span></p>
+        <h1 data-t="headline">페이지를 떠나지 않고
+내 언어로 읽기</h1>
+        <p class="lead" data-t="lead">웹페이지와 PDF에서 원문과 번역문을 나란히 읽으세요. 모르는 단어를 선택해 뜻을 찾고, 스페이스바를 세 번 눌러 입력한 답장을 바로 번역하세요.</p>
+        <div class="hero-actions">
+          <a id="download-link" class="button primary" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Chrome 웹 스토어 열기</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+          <a class="guide" href="#start"><span data-t="start">사용 방법 보기</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="download-pending" class="small" data-t="downloadPending" hidden="">현재 스토어 링크를 사용할 수 없습니다.</p>
+        <p class="availability" data-t="availability">회원 가입 불필요 · 브라우저 버전 138 이상</p>
+      </div>
+      <div class="preview" role="region" data-ta="previewLabel" id="demo" aria-label="체험 예시">
+        <div class="preview-top">
+          <div class="preview-tabs" role="tablist" data-ta="previewLabel" aria-label="체험 예시">
+            <button id="tab-web" role="tab" aria-controls="demo-web" aria-selected="true" data-demo="web"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9h18M7 6.5h.1"></path></svg><span data-t="web">웹페이지</span></button>
+            <button id="tab-pdf" role="tab" aria-controls="demo-pdf" aria-selected="false" tabindex="-1" data-demo="pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"></path></svg>PDF</button>
+            <button id="tab-input" role="tab" aria-controls="demo-input" aria-selected="false" tabindex="-1" data-demo="input"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 5-1L21 7l-4-4L5 15zM14 6l4 4"></path></svg><span data-t="input">입력</span></button>
+          </div>
+          <span class="preview-version"><span data-t="previewNote">미리 보기</span> · <b data-version="">v0.13.1</b></span>
+        </div>
+        <div class="pair">
+          <label><span class="sr-only" data-t="source">출발어</span><select id="from"><option value="zh">중국어(간체)</option><option value="zh-Hant">중국어(번체)</option><option value="en">영어</option><option value="ja" selected="">일본어</option><option value="ko">한국어</option><option value="fr">프랑스어</option><option value="de">독일어</option><option value="es">스페인어</option><option value="pt">포르투갈어</option><option value="it">이탈리아어</option><option value="ru">러시아어</option><option value="ar">아랍어</option><option value="th">태국어</option><option value="vi">베트남어</option><option value="id">인도네시아어</option><option value="hi">힌디어</option><option value="tr">튀르키예어</option><option value="nl">네덜란드어</option><option value="pl">폴란드어</option><option value="uk">우크라이나어</option><option value="sv">스웨덴어</option><option value="da">덴마크어</option><option value="no">노르웨이어</option><option value="fi">핀란드어</option><option value="el">그리스어</option><option value="he">히브리어</option><option value="cs">체코어</option><option value="hu">헝가리어</option><option value="ro">루마니아어</option><option value="bg">불가리아어</option><option value="hr">크로아티아어</option><option value="sk">슬로바키아어</option><option value="sl">슬로베니아어</option><option value="lt">리투아니아어</option><option value="bn">벵골어</option><option value="mr">마라티어</option><option value="ta">타밀어</option><option value="te">텔루구어</option><option value="kn">칸나다어</option></select></label>
+          <button id="swap" data-ta="swap" aria-label="언어 바꾸기"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"></path></svg></button>
+          <label><span class="sr-only" data-t="target">도착어</span><select id="to"><option value="zh">중국어(간체)</option><option value="zh-Hant">중국어(번체)</option><option value="en">영어</option><option value="ja">일본어</option><option value="ko" selected="">한국어</option><option value="fr">프랑스어</option><option value="de">독일어</option><option value="es">스페인어</option><option value="pt">포르투갈어</option><option value="it">이탈리아어</option><option value="ru">러시아어</option><option value="ar">아랍어</option><option value="th">태국어</option><option value="vi">베트남어</option><option value="id">인도네시아어</option><option value="hi">힌디어</option><option value="tr">튀르키예어</option><option value="nl">네덜란드어</option><option value="pl">폴란드어</option><option value="uk">우크라이나어</option><option value="sv">스웨덴어</option><option value="da">덴마크어</option><option value="no">노르웨이어</option><option value="fi">핀란드어</option><option value="el">그리스어</option><option value="he">히브리어</option><option value="cs">체코어</option><option value="hu">헝가리어</option><option value="ro">루마니아어</option><option value="bg">불가리아어</option><option value="hr">크로아티아어</option><option value="sk">슬로바키아어</option><option value="sl">슬로베니아어</option><option value="lt">리투아니아어</option><option value="bn">벵골어</option><option value="mr">마라티어</option><option value="ta">타밀어</option><option value="te">텔루구어</option><option value="kn">칸나다어</option></select></label>
+        </div>
+        <div class="sample" id="demo-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="landscape" aria-hidden="true"></div>
+          <div class="passage">
+            <div class="source" data-example="from" dir="auto" lang="ja"><h2 data-part="title">京都の春</h2><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="translated" data-example="to" dir="auto" lang="ko"><h2 data-part="title">교토의 봄</h2><p data-part="line">해 질 무렵, 우리는 강변을 따라 걸었어요.</p></div>
+          </div>
+        </div>
+        <div class="sample" id="demo-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden="">
+          <div class="spread">
+            <div class="sheet" data-example="from" dir="auto" lang="ja"><small>01 / 12</small><h2 data-part="title">京都の春</h2><div class="landscape"></div><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+            <div class="sheet" data-example="to" dir="auto" lang="ko"><small>01 / 12</small><h2 data-part="title">교토의 봄</h2><p data-part="line">해 질 무렵, 우리는 강변을 따라 걸었어요.</p><div class="print-lines" aria-hidden="true"></div></div>
+          </div>
+          <p class="demo-note" data-t="demoPdf">원문과 번역문 대조 보기</p>
+        </div>
+        <div class="sample" id="demo-input" role="tabpanel" aria-labelledby="tab-input" hidden="">
+          <p class="overline" data-t="demoInputTitle">메시지 작성</p>
+          <p id="demo-input-value" dir="auto" data-example="from" data-part="reply" lang="ja">明日の朝、駅で会いましょう。</p>
+          <button id="demo-trigger" aria-pressed="false"><span aria-hidden="true"><kbd>Space</kbd><kbd>Space</kbd><kbd>Space</kbd></span><b data-t="demoTry">스페이스바 세 번 체험</b></button>
+          <p class="demo-note" data-t="demoInputNote">텍스트만 바뀌며 메시지는 전송되지 않습니다.</p>
+        </div>
+        <div class="preview-footer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"></path></svg><span data-t="previewFooter">언어를 바꿔 보세요. 미리 준비한 예문만 오프라인으로 표시합니다.</span></div>
+      </div>
+    </section>
+    <section class="shell languages" id="languages" aria-labelledby="languages-title">
+      <div class="intro">
+        <p class="overline"><span data-t="previewNote">미리 보기</span> · <span data-version="">v0.13.1</span></p>
+        <h2 id="languages-title" data-t="languageTitle">39개 언어 중 원하는 조합을 골라 보세요</h2>
+        <p data-t="languageBody">언어를 선택하면 위 예문이 바뀝니다. 새 확장 프로그램은 원문 언어를 자동으로 감지하거나 두 언어를 서로 바꿀 수 있습니다. 지원 조합은 브라우저 언어 팩이나 API에 따라 다릅니다.</p>
+        <p class="release" data-t="previewRelease">새 기능 미리 보기입니다. 스토어 버전에는 아직 없을 수 있습니다.</p>
+      </div>
+      <div class="picker">
+        <div id="language-list"><button type="button" data-code="zh" aria-pressed="false">중국어(간체)</button><button type="button" data-code="zh-Hant" aria-pressed="false">중국어(번체)</button><button type="button" data-code="en" aria-pressed="false">영어</button><button type="button" data-code="ja" aria-pressed="false">일본어</button><button type="button" data-code="ko" aria-pressed="true">한국어</button><button type="button" data-code="fr" aria-pressed="false">프랑스어</button><button type="button" data-code="de" aria-pressed="false">독일어</button><button type="button" data-code="es" aria-pressed="false">스페인어</button><button type="button" data-code="pt" hidden="" aria-pressed="false">포르투갈어</button><button type="button" data-code="it" hidden="" aria-pressed="false">이탈리아어</button><button type="button" data-code="ru" hidden="" aria-pressed="false">러시아어</button><button type="button" data-code="ar" hidden="" aria-pressed="false">아랍어</button><button type="button" data-code="th" hidden="" aria-pressed="false">태국어</button><button type="button" data-code="vi" hidden="" aria-pressed="false">베트남어</button><button type="button" data-code="id" hidden="" aria-pressed="false">인도네시아어</button><button type="button" data-code="hi" hidden="" aria-pressed="false">힌디어</button><button type="button" data-code="tr" hidden="" aria-pressed="false">튀르키예어</button><button type="button" data-code="nl" hidden="" aria-pressed="false">네덜란드어</button><button type="button" data-code="pl" hidden="" aria-pressed="false">폴란드어</button><button type="button" data-code="uk" hidden="" aria-pressed="false">우크라이나어</button><button type="button" data-code="sv" hidden="" aria-pressed="false">스웨덴어</button><button type="button" data-code="da" hidden="" aria-pressed="false">덴마크어</button><button type="button" data-code="no" hidden="" aria-pressed="false">노르웨이어</button><button type="button" data-code="fi" hidden="" aria-pressed="false">핀란드어</button><button type="button" data-code="el" hidden="" aria-pressed="false">그리스어</button><button type="button" data-code="he" hidden="" aria-pressed="false">히브리어</button><button type="button" data-code="cs" hidden="" aria-pressed="false">체코어</button><button type="button" data-code="hu" hidden="" aria-pressed="false">헝가리어</button><button type="button" data-code="ro" hidden="" aria-pressed="false">루마니아어</button><button type="button" data-code="bg" hidden="" aria-pressed="false">불가리아어</button><button type="button" data-code="hr" hidden="" aria-pressed="false">크로아티아어</button><button type="button" data-code="sk" hidden="" aria-pressed="false">슬로바키아어</button><button type="button" data-code="sl" hidden="" aria-pressed="false">슬로베니아어</button><button type="button" data-code="lt" hidden="" aria-pressed="false">리투아니아어</button><button type="button" data-code="bn" hidden="" aria-pressed="false">벵골어</button><button type="button" data-code="mr" hidden="" aria-pressed="false">마라티어</button><button type="button" data-code="ta" hidden="" aria-pressed="false">타밀어</button><button type="button" data-code="te" hidden="" aria-pressed="false">텔루구어</button><button type="button" data-code="kn" hidden="" aria-pressed="false">칸나다어</button></div>
+        <button id="show-languages" aria-controls="language-list" aria-expanded="false"><span data-t="allLanguages">39개 언어 모두 보기</span> <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section class="shell features" id="features" aria-labelledby="features-title">
+      <p class="overline" data-t="navFeatures">기능</p>
+      <h2 id="features-title" data-t="featureTitle">필요한 곳에서 바로 번역</h2>
+      <div class="feature-grid">
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><h3 data-t="webTitle">대조 읽기와 번역문 검색</h3><p data-t="webBody">대조 보기, 번역문, 원문을 전환하세요. 이미 번역된 내용을 검색하고 결과를 눌러 해당 문단으로 이동할 수 있습니다.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 17l4-4 2 2 2-2"></path><circle cx="9" cy="9" r="1"></circle></svg><h3 data-t="pdfTitle">PDF와 이미지 읽기</h3><p data-t="pdfBody">PDF 원본을 보면서 문단별로 읽으세요. 웹 이미지를 오른쪽 클릭하면 번역할 수 있습니다. 이미지와 스캔 문서의 문자 인식은 영어와 독일어 인쇄체를 지원합니다.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 15h8"></path></svg><h3 data-t="inputTitle">입력한 답장 바로 번역</h3><p data-t="inputBody">단축 기능을 켜고 스페이스바를 세 번 누르면 입력한 글만 번역하고 전송하지 않습니다. 읽을 때와 쓸 때의 언어를 따로 설정할 수 있습니다.</p></article>
+        <article id="selection"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6v12M8 6h6M8 18h6M7 9H3v6h4M15 9h6v6h-6"></path></svg><h3 data-t="selectionTitle">선택한 단어 검색</h3><p data-t="selectionBody">선택 번역을 켜면 최대 4,000자를 번역할 수 있습니다. 영어 단어는 온라인 사전으로 찾고 기기 음성으로 들을 수 있습니다. API 사용 시 설명과 예문도 제공됩니다.</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M19 4v16M17 15l2 3 2-3"></path></svg><h3 data-t="menuTitle">메뉴 먼저 번역</h3><p data-t="menuBody">페이지 번역 중에 사이드 메뉴를 열거나 스크롤하면 새 버전은 화면에 보이는 항목부터 번역합니다. 애니메이션이 끝난 후에도 다시 확인합니다.</p></article>
+        <article id="reading-options"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M7 10V8a5 5 0 1 1 10 0v2M12 14v3"></path></svg><h3 data-t="localTitle">로컬 번역 또는 자체 API</h3><p data-t="localBody">지원 브라우저에서는 기기에서 번역합니다. 처음에는 언어 팩이 필요할 수 있습니다. 전송 범위를 확인한 후 OpenAI 호환 API를 연결할 수도 있습니다. 제공업체에 따라 요금이 부과됩니다.</p></article>
+      </div>
+    </section>
+    <section class="start" id="start"><div class="shell">
+      <div><p class="overline" data-t="navStart">시작하기</p><h2 data-t="startTitle">글 한 편으로 시작하세요</h2><a class="button secondary" id="install-link" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Chrome 웹 스토어 열기</span><span aria-hidden="true">↗</span></a></div>
+      <ol class="steps">
+        <li><h3 data-t="step1Title">설치하고 고정하기</h3><p data-t="step1Body">Chrome 웹 스토어에서 Direct Translate를 설치하고 확장 프로그램 메뉴에서 아이콘을 고정하세요. 설치 가능한 버전은 스토어에서 확인하세요.</p></li>
+        <li><h3 data-t="step2Title">읽을 언어 선택하기</h3><p data-t="step2Body">웹페이지에서 도구 모음 아이콘을 누르고 도착어를 선택한 다음 페이지 번역을 실행하세요. 업데이트 후에는 열린 탭을 새로고침하세요.</p></li>
+        <li><h3 data-t="step3Title">보기 전환하기</h3><p data-t="step3Body">원문 보기로 돌아가면 추가 번역이 일시 중지됩니다. 기존 번역을 유지하려면 번역 중지를 선택하세요.</p></li>
+      </ol>
+    </div></section>
+    <section class="shell faq data-faq" id="faq">
+      <div><h2 data-t="faqTitle">자주 묻는 질문</h2><p class="small" data-t="faqAccuracy">기계 번역과 문자 인식에는 오류가 있을 수 있습니다. 중요한 내용은 원문과 대조하세요.</p></div>
+      <div>
+        <details><summary data-t="faqLang">웹사이트 언어, 확장 프로그램 언어, 번역 언어는 어떻게 바꾸나요?</summary><p data-t="faqLangBody">사이트 오른쪽 위에서 8개 언어나 브라우저 언어를 선택하세요. 확장 프로그램의 More tools → Settings → Interface language에서 영어, 중국어 간체 또는 번체를 선택할 수 있습니다. 웹, PDF, 선택 번역은 방향을 공유하고 입력 번역은 별도로 설정합니다.</p></details>
+        <details><summary data-t="faqMenu">일부 메뉴가 번역되지 않는 이유는 무엇인가요?</summary><p data-t="faqMenuBody">페이지 번역을 시작하세요. 이전 API 설정을 쓰는 경우 나중에 표시되는 글의 전송에 동의했는지 확인하세요. 페이지당 최대 800개 항목 또는 40만 자입니다. 브라우저 메뉴, 캔버스, 제한된 삽입 콘텐츠는 제외됩니다.</p></details>
+        <details><summary data-t="faqData">기기에 저장되는 데이터는 무엇인가요?</summary><p data-t="faqDataBody">PDF, 읽기 위치, 번역 캐시, API 설정은 기본적으로 기기에 암호화해 저장됩니다. PDF를 열거나 가져오기 전에 이번 세션만 읽도록 선택하면 저장되지 않습니다. 내보낸 읽기 패키지에는 원본 전체가 포함되며 암호화되지 않습니다.</p></details>
+        <details><summary data-t="faqApi">API에는 무엇을 전송하나요?</summary><p data-t="faqApiBody">동의 후 새 메뉴와 메시지를 포함한 번역 대상 텍스트가 제공업체로 직접 전송됩니다. PDF에는 문맥이 포함될 수 있고 이미지는 인식한 텍스트만 보냅니다. 자동 번역은 기본적으로 꺼져 있습니다. 영어 단어 검색은 로컬 모드에서도 Free Dictionary API를 사용합니다.</p></details>
+      </div>
+    </section>
+    <section class="shell feedback" id="feedback">
+      <h2 data-t="feedbackTitle">문제나 아이디어가 있나요?</h2>
+      <div class="actions">
+        <a id="bug-link" class="button primary" data-t="bugAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer">오류 신고</a>
+        <a id="idea-link" class="button secondary" data-t="ideaAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=feature-request.yml" target="_blank" rel="noopener noreferrer">기능 제안</a>
+        <span id="email-card"><a id="email-link" class="button secondary" data-t="emailAction" href="mailto:hello@tianmengdesign.com?subject=%5BDirect%20Translate%5D%20%EB%AC%B8%EC%A0%9C%20%EC%8B%A0%EA%B3%A0&amp;body=%EC%84%A4%EC%B9%98%EB%90%9C%20%EB%B2%84%EC%A0%84%3A%0D%0A%0D%0A%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%20%EB%B0%8F%20%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%3A%0D%0A%0D%0A%EC%9E%AC%ED%98%84%20%EB%8B%A8%EA%B3%84%3A%0D%0A%0D%0A%EC%98%88%EC%83%81%20%EA%B2%B0%EA%B3%BC%3A%0D%0A%0D%0A%EC%8B%A4%EC%A0%9C%20%EA%B2%B0%EA%B3%BC%3A%0D%0A%0D%0A%ED%82%A4%2C%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%2C%20%EA%B0%9C%EC%9D%B8%20%EB%AC%B8%EC%84%9C%EB%8A%94%20%EB%B3%B4%EB%82%B4%EC%A7%80%20%EB%A7%88%EC%84%B8%EC%9A%94.">이메일 보내기</a></span>
+        <span id="form-card" hidden=""><a id="form-link" class="button secondary" data-t="formAction">양식 열기</a></span>
+        <span id="discussion-card" hidden=""><a id="discussion-link" class="button secondary" data-t="discussionAction">토론 참여</a></span>
+      </div>
+      <p class="small" data-t="feedbackNote">편한 언어로 작성하세요. GitHub 신고는 공개되며 계정이 필요합니다. 이메일은 GitHub 계정이 없어도 됩니다. 키, 비밀번호, 개인 문서는 보내지 마세요.</p><a class="guide" id="existing-issues" data-t="existingIssues" href="https://github.com/qq244358862/zhijie-direct-translate/issues" target="_blank" rel="noopener noreferrer">기존 문의 보기</a>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#main"><img src="./favicon.svg" alt="" width="26" height="26"><strong data-t="brand">Direct Translate</strong></a><a id="project-link" data-t="project" href="https://github.com/qq244358862/zhijie-direct-translate" target="_blank" rel="noopener noreferrer">프로젝트</a><a id="privacy-link" href="./privacy.html#ko" data-t="privacyPolicy">개인정보 처리방침</a><a href="#feedback" data-t="navFeedback">의견 보내기</a></footer>
+  <div id="site-status" class="sr-only" role="status" aria-live="polite"></div>
+
+
+</body></html>

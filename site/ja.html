@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Direct Translate · ウェブとPDFの対訳表示、入力文の翻訳</title>
+  <meta name="description" content="ウェブやPDFで原文と訳文を見比べられます。単語を選んで意味を調べたり、スペースを3回押して入力欄で返信を翻訳したりできます。">
+  <meta name="theme-color" content="#155847">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>
+    .language,.preview-tabs,.pair,.preview-footer,#show-languages,.picker{display:none!important}
+    .languages{display:block}
+    .static-languages{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 0;font-size:14px}
+    .static-languages a:hover,.static-languages [aria-current]{text-decoration:underline;text-underline-offset:4px}
+  </style></noscript>
+  <script defer="" src="./config.js"></script>
+  <script defer="" src="./messages.js"></script>
+  <script defer="" src="./site.js"></script>
+<link rel="alternate" hreflang="zh-CN" href="https://qq244358862.github.io/zhijie-direct-translate/zh-CN.html"><link rel="alternate" hreflang="zh-TW" href="https://qq244358862.github.io/zhijie-direct-translate/zh-TW.html"><link rel="alternate" hreflang="en" href="https://qq244358862.github.io/zhijie-direct-translate/en.html"><link rel="alternate" hreflang="ja" href="https://qq244358862.github.io/zhijie-direct-translate/ja.html"><link rel="alternate" hreflang="ko" href="https://qq244358862.github.io/zhijie-direct-translate/ko.html"><link rel="alternate" hreflang="fr" href="https://qq244358862.github.io/zhijie-direct-translate/fr.html"><link rel="alternate" hreflang="de" href="https://qq244358862.github.io/zhijie-direct-translate/de.html"><link rel="alternate" hreflang="es" href="https://qq244358862.github.io/zhijie-direct-translate/es.html"><link rel="alternate" hreflang="x-default" href="https://qq244358862.github.io/zhijie-direct-translate/"><link rel="canonical" href="https://qq244358862.github.io/zhijie-direct-translate/ja.html"></head>
+<body>
+  <a class="skip" href="#main" data-t="skip">本文に移動</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><img src="./favicon.svg" alt="" width="36" height="36"><strong data-t="brand">Direct Translate</strong></a>
+      <nav data-ta="nav" aria-label="メインナビゲーション">
+        <a href="#features" data-t="navFeatures">機能</a>
+        <a href="#languages" data-t="navLang">対応言語</a>
+        <a href="#start" data-t="navStart">使い方</a>
+        <a href="#feedback" data-t="navFeedback">ご意見</a>
+      </nav>
+      <label class="language"><span class="sr-only" data-t="language">サイトの言語</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+        <select id="language"><option value="auto" data-t="auto">ブラウザーに合わせる</option><option value="zh_CN" lang="zh-CN">简体中文</option><option value="zh_TW" lang="zh-TW">繁體中文</option><option value="en" lang="en">English</option><option value="ja" selected="" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option></select>
+        <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+      </label>
+    </div>
+    <noscript><div class="shell static-languages" data-ta="language" aria-label="サイトの言語"><a lang="zh-CN" href="./zh-CN.html">简体中文</a><a lang="zh-TW" href="./zh-TW.html">繁體中文</a><a lang="en" href="./en.html">English</a><a lang="ja" href="./ja.html" aria-current="page">日本語</a><a lang="ko" href="./ko.html">한국어</a><a lang="fr" href="./fr.html">Français</a><a lang="de" href="./de.html">Deutsch</a><a lang="es" href="./es.html">Español</a></div></noscript>
+  </header>
+  <main id="main">
+    <section class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span data-t="eyebrow">Chrome・Edge 用拡張機能</span></p>
+        <h1 data-t="headline">ページを離れず、
+自分の言葉で読む。</h1>
+        <p class="lead" data-t="lead">ウェブやPDFで原文と訳文を見比べられます。単語を選んで意味を調べたり、スペースを3回押して入力欄で返信を翻訳したりできます。</p>
+        <div class="hero-actions">
+          <a id="download-link" class="button primary" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Chrome ウェブストアへ</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></svg></a>
+          <a class="guide" href="#start"><span data-t="start">使い方を見る</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="download-pending" class="small" data-t="downloadPending" hidden="">ストアへのリンクは現在利用できません。</p>
+        <p class="availability" data-t="availability">アカウント不要 · ブラウザーのバージョン 138 以降</p>
+      </div>
+      <div class="preview" role="region" data-ta="previewLabel" id="demo" aria-label="操作デモ">
+        <div class="preview-top">
+          <div class="preview-tabs" role="tablist" data-ta="previewLabel" aria-label="操作デモ">
+            <button id="tab-web" role="tab" aria-controls="demo-web" aria-selected="true" data-demo="web"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 9h18M7 6.5h.1"></path></svg><span data-t="web">ウェブ</span></button>
+            <button id="tab-pdf" role="tab" aria-controls="demo-pdf" aria-selected="false" tabindex="-1" data-demo="pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"></path></svg>PDF</button>
+            <button id="tab-input" role="tab" aria-controls="demo-input" aria-selected="false" tabindex="-1" data-demo="input"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 5-1L21 7l-4-4L5 15zM14 6l4 4"></path></svg><span data-t="input">入力</span></button>
+          </div>
+          <span class="preview-version"><span data-t="previewNote">プレビュー</span> · <b data-version="">v0.13.1</b></span>
+        </div>
+        <div class="pair">
+          <label><span class="sr-only" data-t="source">原文の言語</span><select id="from"><option value="zh">簡体中国語</option><option value="zh-Hant">繁体中国語</option><option value="en" selected="">英語</option><option value="ja">日本語</option><option value="ko">韓国語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="es">スペイン語</option><option value="pt">ポルトガル語</option><option value="it">イタリア語</option><option value="ru">ロシア語</option><option value="ar">アラビア語</option><option value="th">タイ語</option><option value="vi">ベトナム語</option><option value="id">インドネシア語</option><option value="hi">ヒンディー語</option><option value="tr">トルコ語</option><option value="nl">オランダ語</option><option value="pl">ポーランド語</option><option value="uk">ウクライナ語</option><option value="sv">スウェーデン語</option><option value="da">デンマーク語</option><option value="no">ノルウェー語</option><option value="fi">フィンランド語</option><option value="el">ギリシャ語</option><option value="he">ヘブライ語</option><option value="cs">チェコ語</option><option value="hu">ハンガリー語</option><option value="ro">ルーマニア語</option><option value="bg">ブルガリア語</option><option value="hr">クロアチア語</option><option value="sk">スロバキア語</option><option value="sl">スロベニア語</option><option value="lt">リトアニア語</option><option value="bn">ベンガル語</option><option value="mr">マラーティー語</option><option value="ta">タミル語</option><option value="te">テルグ語</option><option value="kn">カンナダ語</option></select></label>
+          <button id="swap" data-ta="swap" aria-label="言語を入れ替える"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"></path></svg></button>
+          <label><span class="sr-only" data-t="target">翻訳先の言語</span><select id="to"><option value="zh">簡体中国語</option><option value="zh-Hant">繁体中国語</option><option value="en">英語</option><option value="ja" selected="">日本語</option><option value="ko">韓国語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="es">スペイン語</option><option value="pt">ポルトガル語</option><option value="it">イタリア語</option><option value="ru">ロシア語</option><option value="ar">アラビア語</option><option value="th">タイ語</option><option value="vi">ベトナム語</option><option value="id">インドネシア語</option><option value="hi">ヒンディー語</option><option value="tr">トルコ語</option><option value="nl">オランダ語</option><option value="pl">ポーランド語</option><option value="uk">ウクライナ語</option><option value="sv">スウェーデン語</option><option value="da">デンマーク語</option><option value="no">ノルウェー語</option><option value="fi">フィンランド語</option><option value="el">ギリシャ語</option><option value="he">ヘブライ語</option><option value="cs">チェコ語</option><option value="hu">ハンガリー語</option><option value="ro">ルーマニア語</option><option value="bg">ブルガリア語</option><option value="hr">クロアチア語</option><option value="sk">スロバキア語</option><option value="sl">スロベニア語</option><option value="lt">リトアニア語</option><option value="bn">ベンガル語</option><option value="mr">マラーティー語</option><option value="ta">タミル語</option><option value="te">テルグ語</option><option value="kn">カンナダ語</option></select></label>
+        </div>
+        <div class="sample" id="demo-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="landscape" aria-hidden="true"></div>
+          <div class="passage">
+            <div class="source" data-example="from" dir="auto" lang="en"><h2 data-part="title">Spring in Kyoto</h2><p data-part="line">At dusk, we walked along the river.</p></div>
+            <div class="translated" data-example="to" dir="auto" lang="ja"><h2 data-part="title">京都の春</h2><p data-part="line">夕暮れに、川沿いを歩きました。</p></div>
+          </div>
+        </div>
+        <div class="sample" id="demo-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden="">
+          <div class="spread">
+            <div class="sheet" data-example="from" dir="auto" lang="en"><small>01 / 12</small><h2 data-part="title">Spring in Kyoto</h2><div class="landscape"></div><p data-part="line">At dusk, we walked along the river.</p></div>
+            <div class="sheet" data-example="to" dir="auto" lang="ja"><small>01 / 12</small><h2 data-part="title">京都の春</h2><p data-part="line">夕暮れに、川沿いを歩きました。</p><div class="print-lines" aria-hidden="true"></div></div>
+          </div>
+          <p class="demo-note" data-t="demoPdf">原文と訳文を並べて読む</p>
+        </div>
+        <div class="sample" id="demo-input" role="tabpanel" aria-labelledby="tab-input" hidden="">
+          <p class="overline" data-t="demoInputTitle">メッセージを書く</p>
+          <p id="demo-input-value" dir="auto" data-example="from" data-part="reply" lang="en">Let’s meet at the station tomorrow morning.</p>
+          <button id="demo-trigger" aria-pressed="false"><span aria-hidden="true"><kbd>Space</kbd><kbd>Space</kbd><kbd>Space</kbd></span><b data-t="demoTry">スペース3回を試す</b></button>
+          <p class="demo-note" data-t="demoInputNote">文字だけを置き換えます。送信はしません。</p>
+        </div>
+        <div class="preview-footer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"></path></svg><span data-t="previewFooter">言語を切り替えてみましょう。例文はオフラインで表示されます。</span></div>
+      </div>
+    </section>
+    <section class="shell languages" id="languages" aria-labelledby="languages-title">
+      <div class="intro">
+        <p class="overline"><span data-t="previewNote">プレビュー</span> · <span data-version="">v0.13.1</span></p>
+        <h2 id="languages-title" data-t="languageTitle">39言語から組み合わせを選択</h2>
+        <p data-t="languageBody">言語を選ぶと上の例文が変わります。新版では原文の自動検出と翻訳方向の切り替えが可能です。使える組み合わせはブラウザーの言語パックやAPIによって異なります。</p>
+        <p class="release" data-t="previewRelease">新機能のプレビューです。ストア版にはまだ含まれていない場合があります。</p>
+      </div>
+      <div class="picker">
+        <div id="language-list"><button type="button" data-code="zh" aria-pressed="false">簡体中国語</button><button type="button" data-code="zh-Hant" aria-pressed="false">繁体中国語</button><button type="button" data-code="en" aria-pressed="false">英語</button><button type="button" data-code="ja" aria-pressed="true">日本語</button><button type="button" data-code="ko" aria-pressed="false">韓国語</button><button type="button" data-code="fr" aria-pressed="false">フランス語</button><button type="button" data-code="de" aria-pressed="false">ドイツ語</button><button type="button" data-code="es" aria-pressed="false">スペイン語</button><button type="button" data-code="pt" hidden="" aria-pressed="false">ポルトガル語</button><button type="button" data-code="it" hidden="" aria-pressed="false">イタリア語</button><button type="button" data-code="ru" hidden="" aria-pressed="false">ロシア語</button><button type="button" data-code="ar" hidden="" aria-pressed="false">アラビア語</button><button type="button" data-code="th" hidden="" aria-pressed="false">タイ語</button><button type="button" data-code="vi" hidden="" aria-pressed="false">ベトナム語</button><button type="button" data-code="id" hidden="" aria-pressed="false">インドネシア語</button><button type="button" data-code="hi" hidden="" aria-pressed="false">ヒンディー語</button><button type="button" data-code="tr" hidden="" aria-pressed="false">トルコ語</button><button type="button" data-code="nl" hidden="" aria-pressed="false">オランダ語</button><button type="button" data-code="pl" hidden="" aria-pressed="false">ポーランド語</button><button type="button" data-code="uk" hidden="" aria-pressed="false">ウクライナ語</button><button type="button" data-code="sv" hidden="" aria-pressed="false">スウェーデン語</button><button type="button" data-code="da" hidden="" aria-pressed="false">デンマーク語</button><button type="button" data-code="no" hidden="" aria-pressed="false">ノルウェー語</button><button type="button" data-code="fi" hidden="" aria-pressed="false">フィンランド語</button><button type="button" data-code="el" hidden="" aria-pressed="false">ギリシャ語</button><button type="button" data-code="he" hidden="" aria-pressed="false">ヘブライ語</button><button type="button" data-code="cs" hidden="" aria-pressed="false">チェコ語</button><button type="button" data-code="hu" hidden="" aria-pressed="false">ハンガリー語</button><button type="button" data-code="ro" hidden="" aria-pressed="false">ルーマニア語</button><button type="button" data-code="bg" hidden="" aria-pressed="false">ブルガリア語</button><button type="button" data-code="hr" hidden="" aria-pressed="false">クロアチア語</button><button type="button" data-code="sk" hidden="" aria-pressed="false">スロバキア語</button><button type="button" data-code="sl" hidden="" aria-pressed="false">スロベニア語</button><button type="button" data-code="lt" hidden="" aria-pressed="false">リトアニア語</button><button type="button" data-code="bn" hidden="" aria-pressed="false">ベンガル語</button><button type="button" data-code="mr" hidden="" aria-pressed="false">マラーティー語</button><button type="button" data-code="ta" hidden="" aria-pressed="false">タミル語</button><button type="button" data-code="te" hidden="" aria-pressed="false">テルグ語</button><button type="button" data-code="kn" hidden="" aria-pressed="false">カンナダ語</button></div>
+        <button id="show-languages" aria-controls="language-list" aria-expanded="false"><span data-t="allLanguages">全39言語を表示</span> <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <section class="shell features" id="features" aria-labelledby="features-title">
+      <p class="overline" data-t="navFeatures">機能</p>
+      <h2 id="features-title" data-t="featureTitle">いつもの画面で、そのまま翻訳。</h2>
+      <div class="feature-grid">
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><h3 data-t="webTitle">対訳を読み、訳文を検索</h3><p data-t="webBody">対訳・訳文のみ・原文を切り替えられます。ページ内の翻訳済みの文章を検索して、該当箇所へ移動できます。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 17l4-4 2 2 2-2"></path><circle cx="9" cy="9" r="1"></circle></svg><h3 data-t="pdfTitle">PDFや画像を読む</h3><p data-t="pdfBody">PDFの元のページを見ながら段落ごとに読めます。ウェブ画像は右クリックで翻訳。画像やスキャンの文字認識は英語とドイツ語の印刷文字に対応します。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 15h8"></path></svg><h3 data-t="inputTitle">入力欄で返信を翻訳</h3><p data-t="inputBody">ショートカットを有効にしてスペースを3回押すと、入力文を送信せずに翻訳します。読むときと書くときで別々の言語を選べます。</p></article>
+        <article id="selection"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 6v12M8 6h6M8 18h6M7 9H3v6h4M15 9h6v6h-6"></path></svg><h3 data-t="selectionTitle">選択した言葉を調べる</h3><p data-t="selectionBody">選択翻訳を有効にすると最大4,000文字を翻訳できます。英単語はオンライン辞書で調べ、端末の音声で発音を聞けます。APIでは解説や例文も表示できます。</p></article>
+        <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M19 4v16M17 15l2 3 2-3"></path></svg><h3 data-t="menuTitle">メニューを優先して翻訳</h3><p data-t="menuBody">ページの翻訳中にサイドメニューを開いたりスクロールしたりすると、新版は表示中の項目を優先します。アニメーション終了後も再確認します。</p></article>
+        <article id="reading-options"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"></rect><path d="M7 10V8a5 5 0 1 1 10 0v2M12 14v3"></path></svg><h3 data-t="localTitle">端末内翻訳とお使いのAPI</h3><p data-t="localBody">対応ブラウザーでは端末内で翻訳できます。初回に言語パックが必要な場合があります。送信範囲を確認してOpenAI互換APIも利用できます。料金は提供元によります。</p></article>
+      </div>
+    </section>
+    <section class="start" id="start"><div class="shell">
+      <div><p class="overline" data-t="navStart">使い方</p><h2 data-t="startTitle">まずは記事を開きましょう。</h2><a class="button secondary" id="install-link" href="https://chromewebstore.google.com/detail/direct-translate/jciammcepcbblmppnibhgldgfjbijfmc" target="_blank" rel="noopener noreferrer"><span data-t="download">Chrome ウェブストアへ</span><span aria-hidden="true">↗</span></a></div>
+      <ol class="steps">
+        <li><h3 data-t="step1Title">インストールして固定</h3><p data-t="step1Body">Chrome ウェブストアで Direct Translate をインストールし、拡張機能メニューで固定します。提供中のバージョンはストアで確認できます。</p></li>
+        <li><h3 data-t="step2Title">読む言語を選択</h3><p data-t="step2Body">ウェブページでツールバーのアイコンを開き、翻訳先を選んでページ翻訳を実行します。更新後はページを再読み込みしてください。</p></li>
+        <li><h3 data-t="step3Title">表示を切り替え</h3><p data-t="step3Body">原文表示に戻すと追加の翻訳が一時停止します。翻訳済みの部分を残すには翻訳を停止します。</p></li>
+      </ol>
+    </div></section>
+    <section class="shell faq data-faq" id="faq">
+      <div><h2 data-t="faqTitle">よくある質問</h2><p class="small" data-t="faqAccuracy">翻訳や文字認識には誤りが生じることがあります。重要な内容は原文で確認してください。</p></div>
+      <div>
+        <details><summary data-t="faqLang">サイト、拡張機能、翻訳の言語はどう変えますか？</summary><p data-t="faqLangBody">サイト右上で8言語またはブラウザーの言語を選べます。拡張機能は「More tools → Settings → Interface language」で英語・簡体字中国語・繁体字中国語を選択できます。ウェブ、PDF、選択翻訳は同じ翻訳方向を使用し、入力翻訳は別に設定できます。</p></details>
+        <details><summary data-t="faqMenu">翻訳されないメニューがあるのはなぜですか？</summary><p data-t="faqMenuBody">ページ翻訳を開始してください。以前のAPI設定では、後から表示される文字の送信を許可しているか確認してください。1ページあたり800件または40万文字までです。ブラウザー自体のメニュー、キャンバス、制限付きの埋め込みは対象外です。</p></details>
+        <details><summary data-t="faqData">端末には何が保存されますか？</summary><p data-t="faqDataBody">PDF、読書位置、訳文キャッシュ、API設定は既定で端末に暗号化して保存します。PDFを開く・取り込む前に今回のみの閲覧を選ぶと保存されません。書き出した読書パックは原本全体を含み、暗号化されません。</p></details>
+        <details><summary data-t="faqApi">APIに送信される内容は？</summary><p data-t="faqApiBody">確認後、後から表示されるメニューやメッセージを含む翻訳対象の文字が指定先に直接送信されます。PDFは前後の文脈を含む場合があります。画像は認識した文字のみです。自動翻訳は初期設定でオフです。英単語検索は端末内モードでも Free Dictionary API に接続します。</p></details>
+      </div>
+    </section>
+    <section class="shell feedback" id="feedback">
+      <h2 data-t="feedbackTitle">ご質問やご提案はありますか？</h2>
+      <div class="actions">
+        <a id="bug-link" class="button primary" data-t="bugAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=bug-report.yml" target="_blank" rel="noopener noreferrer">不具合を報告</a>
+        <a id="idea-link" class="button secondary" data-t="ideaAction" href="https://github.com/qq244358862/zhijie-direct-translate/issues/new?template=feature-request.yml" target="_blank" rel="noopener noreferrer">機能を提案</a>
+        <span id="email-card"><a id="email-link" class="button secondary" data-t="emailAction" href="mailto:hello@tianmengdesign.com?subject=%5BDirect%20Translate%5D%20%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AE%E5%A0%B1%E5%91%8A&amp;body=%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%B8%88%E3%81%BF%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%9A%0D%0A%0D%0A%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC%E3%81%A8OS%EF%BC%9A%0D%0A%0D%0A%E5%86%8D%E7%8F%BE%E6%89%8B%E9%A0%86%EF%BC%9A%0D%0A%0D%0A%E6%9C%9F%E5%BE%85%E3%81%97%E3%81%9F%E7%B5%90%E6%9E%9C%EF%BC%9A%0D%0A%0D%0A%E5%AE%9F%E9%9A%9B%E3%81%AE%E7%B5%90%E6%9E%9C%EF%BC%9A%0D%0A%0D%0A%E9%8D%B5%E3%80%81%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%80%81%E9%9D%9E%E5%85%AC%E9%96%8B%E3%81%AE%E6%9B%B8%E9%A1%9E%E3%81%AF%E9%80%81%E3%82%89%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで問い合わせ</a></span>
+        <span id="form-card" hidden=""><a id="form-link" class="button secondary" data-t="formAction">フォームを開く</a></span>
+        <span id="discussion-card" hidden=""><a id="discussion-link" class="button secondary" data-t="discussionAction">議論に参加</a></span>
+      </div>
+      <p class="small" data-t="feedbackNote">お好きな言語でどうぞ。GitHubの投稿は公開され、アカウントが必要です。メールにGitHub登録は不要です。鍵、パスワード、非公開の書類は含めないでください。</p><a class="guide" id="existing-issues" data-t="existingIssues" href="https://github.com/qq244358862/zhijie-direct-translate/issues" target="_blank" rel="noopener noreferrer">報告一覧</a>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#main"><img src="./favicon.svg" alt="" width="26" height="26"><strong data-t="brand">Direct Translate</strong></a><a id="project-link" data-t="project" href="https://github.com/qq244358862/zhijie-direct-translate" target="_blank" rel="noopener noreferrer">プロジェクト</a><a id="privacy-link" href="./privacy.html#ja" data-t="privacyPolicy">プライバシーポリシー</a><a href="#feedback" data-t="navFeedback">ご意見</a></footer>
+  <div id="site-status" class="sr-only" role="status" aria-live="polite"></div>
+
+
+</body></html>
